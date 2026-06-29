@@ -1,0 +1,2731 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="2.0" xmlns:edmx="http://schemas.microsoft.com/ado/2008/10/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="DBModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/02/edm/ssdl">
+        <EntityType Name="t_Accreditation_Types">
+          <Key>
+            <PropertyRef Name="Type" />
+          </Key>
+          <Property Name="Type" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Description" Type="nvarchar" MaxLength="4000" />
+        </EntityType>
+        <EntityType Name="t_Accreditations">
+          <Key>
+            <PropertyRef Name="AccreditationDocument" />
+          </Key>
+          <Property Name="AccreditationDocument" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="MeterSerial" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="TransmitterSerial" Type="varchar" MaxLength="50" />
+          <Property Name="AccreditationType" Type="varchar" MaxLength="50" />
+          <Property Name="AccreditationDate" Type="datetime" Nullable="false" />
+          <Property Name="ExpiryDate" Type="datetime" />
+          <Property Name="Description" Type="nvarchar" MaxLength="4000" />
+        </EntityType>
+        <EntityType Name="t_Channel_Configurations">
+          <Key>
+            <PropertyRef Name="ChannelId" />
+          </Key>
+          <Property Name="ChannelId" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="LoggerId" Type="varchar" MaxLength="50" />
+          <Property Name="ChannelName" Type="nvarchar" MaxLength="50" />
+          <Property Name="Unit" Type="nvarchar" MaxLength="50" />
+          <Property Name="Description" Type="nvarchar" MaxLength="4000" />
+          <Property Name="Pressure1" Type="bit" />
+          <Property Name="Pressure2" Type="bit" />
+          <Property Name="ForwardFlow" Type="bit" />
+          <Property Name="ReverseFlow" Type="bit" />
+          <Property Name="TimeStamp" Type="datetime" />
+          <Property Name="LastValue" Type="float" />
+          <Property Name="IndexTimeStamp" Type="datetime" />
+          <Property Name="LastIndex" Type="float" />
+          <Property Name="DisplayOnLabel" Type="bit" />
+          <Property Name="ChannelOther" Type="bit" />
+          <Property Name="basemin" Type="float" />
+          <Property Name="basemax" Type="float" />
+          <Property Name="GroupChannel" Type="nvarchar" MaxLength="50" />
+          <Property Name="DisplayOnGraph" Type="bit" />
+          <Property Name="Baseline" Type="float" />
+          <Property Name="StatusViewAlarm" Type="bit" />
+          <Property Name="Offset" Type="float" />
+        </EntityType>
+        <EntityType Name="t_chu_ky_dma">
+          <Key>
+            <PropertyRef Name="ma_chu_ky" />
+          </Key>
+          <Property Name="ma_chu_ky" Type="nvarchar" MaxLength="250" Nullable="false" />
+          <Property Name="startdate" Type="datetime" />
+          <Property Name="enddate" Type="datetime" />
+          <Property Name="CodeDma" Type="nvarchar" MaxLength="250" Nullable="false" />
+          <Property Name="datainput" Type="float" />
+          <Property Name="data_tieu_thu_hop_phap" Type="float" />
+          <Property Name="data_that_thoat_nuoc" Type="float" />
+          <Property Name="data_tieu_thu_hop_phap_co_hd" Type="float" />
+          <Property Name="data_tieu_thu_hop_phap_khong_hd" Type="float" />
+          <Property Name="data_that_thoat_tm" Type="float" />
+          <Property Name="data_that_thoat_co_hoc" Type="float" />
+          <Property Name="data_tieu_thu_co_dh_co_hd" Type="float" />
+          <Property Name="data_tieu_thu_khong_dh_co_hd" Type="float" />
+          <Property Name="data_tieu_thu_co_dh_khong_hd" Type="float" />
+          <Property Name="data_tieu_thu_khong_dh_khong_hd" Type="float" />
+          <Property Name="data_tieu_thu_bat_hop_phap" Type="float" />
+          <Property Name="data_sai_so_dh" Type="float" />
+          <Property Name="data_nuoc_co_doanh_thu" Type="float" />
+          <Property Name="data_nuoc_khong_doanh_thu" Type="float" />
+          <Property Name="data_chieu_dai_ong" Type="float" />
+          <Property Name="data_ty_so_that_thoat" Type="nvarchar" MaxLength="50" />
+          <Property Name="data_ty_so_doanh_thu" Type="nvarchar" MaxLength="50" />
+          <Property Name="data_that_thoat_chua_kp" Type="float" />
+          <Property Name="data_that_thoat_da_kp" Type="float" />
+          <Property Name="data_ngay_bd_chu_ky" Type="int" />
+        </EntityType>
+        <EntityType Name="t_Consumers">
+          <Key>
+            <PropertyRef Name="ConsumerId" />
+          </Key>
+          <Property Name="ConsumerId" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Zoom" Type="tinyint" />
+          <Property Name="Description" Type="nvarchar" MaxLength="4000" />
+        </EntityType>
+        <EntityType Name="t_Data_Complexes">
+          <Key>
+            <PropertyRef Name="LoggerId" />
+            <PropertyRef Name="TimeStamp" />
+          </Key>
+          <Property Name="LoggerId" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="TimeStamp" Type="datetime" Nullable="false" />
+          <Property Name="ForwardFlow" Type="float" />
+          <Property Name="ReverseFlow" Type="float" />
+          <Property Name="ForwardIndex" Type="float" />
+          <Property Name="ReverseIndex" Type="float" />
+          <Property Name="Pressure1" Type="float" />
+          <Property Name="Pressure2" Type="float" />
+          <Property Name="MinForwardFlow" Type="float" />
+          <Property Name="MaxForwardFlow" Type="float" />
+          <Property Name="MinReverseFlow" Type="float" />
+          <Property Name="MaxReverseFlow" Type="float" />
+          <Property Name="MinPressure1" Type="float" />
+          <Property Name="MaxPressure1" Type="float" />
+          <Property Name="MinPressure2" Type="float" />
+          <Property Name="MaxPressure2" Type="float" />
+        </EntityType>
+        <EntityType Name="t_Data_Raw_Indexes">
+          <Key>
+            <PropertyRef Name="SiteId" />
+            <PropertyRef Name="TimeStamp" />
+          </Key>
+          <Property Name="SiteId" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="TimeStamp" Type="datetime" Nullable="false" />
+          <Property Name="Index" Type="float" Nullable="false" />
+          <Property Name="Description" Type="nvarchar" MaxLength="4000" />
+        </EntityType>
+        <EntityType Name="t_Device_Status">
+          <Key>
+            <PropertyRef Name="Status" />
+            <PropertyRef Name="Language" />
+          </Key>
+          <Property Name="Status" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Description" Type="nvarchar" MaxLength="4000" />
+          <Property Name="Language" Type="nchar" MaxLength="10" Nullable="false" />
+        </EntityType>
+        <EntityType Name="t_DisplayDma">
+          <Key>
+            <PropertyRef Name="CodeDma" />
+          </Key>
+          <Property Name="CodeDma" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="NameDma" Type="nvarchar" MaxLength="250" />
+        </EntityType>
+        <EntityType Name="t_DisplayGroups">
+          <Key>
+            <PropertyRef Name="Group" />
+          </Key>
+          <Property Name="Group" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Description" Type="nvarchar" MaxLength="4000" />
+          <Property Name="Name" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="t_Emails">
+          <Key>
+            <PropertyRef Name="Email" />
+          </Key>
+          <Property Name="Email" Type="nvarchar" MaxLength="250" Nullable="false" />
+          <Property Name="Password" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Role" Type="nchar" MaxLength="10" />
+        </EntityType>
+        <EntityType Name="t_GroupChannel">
+          <Key>
+            <PropertyRef Name="GroupChannel" />
+          </Key>
+          <Property Name="GroupChannel" Type="nvarchar" MaxLength="250" Nullable="false" />
+          <Property Name="Description" Type="nvarchar" MaxLength="4000" />
+          <Property Name="Status" Type="int" />
+        </EntityType>
+        <EntityType Name="t_Logger_Configurations">
+          <Key>
+            <PropertyRef Name="LoggerId" />
+          </Key>
+          <Property Name="LoggerId" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="SiteId" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="StartHour" Type="tinyint" />
+          <Property Name="TelephoneNumber" Type="varchar" MaxLength="50" />
+          <Property Name="Pressure1" Type="tinyint" />
+          <Property Name="Pressure2" Type="tinyint" />
+          <Property Name="ForwardFlow" Type="tinyint" />
+          <Property Name="ReverseFlow" Type="tinyint" />
+          <Property Name="Alarm" Type="bit" />
+          <Property Name="TimeDelayAlarm" Type="int" />
+          <Property Name="Interval" Type="tinyint" />
+          <Property Name="Status1" Type="bit" />
+          <Property Name="Status2" Type="bit" />
+          <Property Name="TimeOffset" Type="int" />
+          <Property Name="ChannelOther" Type="tinyint" />
+        </EntityType>
+        <EntityType Name="t_Logger_Files">
+          <Key>
+            <PropertyRef Name="FileID" />
+          </Key>
+          <Property Name="FileID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="FileName" Type="nvarchar" MaxLength="4000" Nullable="false" />
+          <Property Name="LoggerSerial" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="MIMEType" Type="varchar" MaxLength="4000" />
+          <Property Name="Size" Type="int" />
+          <Property Name="Path" Type="nvarchar" MaxLength="4000" />
+          <Property Name="UploadDate" Type="datetime" />
+        </EntityType>
+        <EntityType Name="t_Logger_Histories">
+          <Key>
+            <PropertyRef Name="HistoryID" />
+          </Key>
+          <Property Name="HistoryID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="SiteID" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="DateChanged" Type="datetime" Nullable="false" />
+          <Property Name="OldLoggerSerial" Type="varchar" MaxLength="50" />
+          <Property Name="NewLoggerSerial" Type="varchar" MaxLength="50" />
+          <Property Name="Index" Type="float" />
+          <Property Name="Description" Type="nvarchar" MaxLength="4000" />
+        </EntityType>
+        <EntityType Name="t_Loggers">
+          <Key>
+            <PropertyRef Name="Serial" />
+          </Key>
+          <Property Name="Serial" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="ReceiptDate" Type="datetime" />
+          <Property Name="Provider" Type="varchar" MaxLength="50" />
+          <Property Name="Marks" Type="varchar" MaxLength="50" />
+          <Property Name="Model" Type="varchar" MaxLength="50" />
+          <Property Name="Status" Type="varchar" MaxLength="50" />
+          <Property Name="Description" Type="nvarchar" MaxLength="4000" />
+          <Property Name="Installed" Type="bit" />
+        </EntityType>
+        <EntityType Name="t_Meter_Files">
+          <Key>
+            <PropertyRef Name="FileID" />
+          </Key>
+          <Property Name="FileID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="FileName" Type="nvarchar" MaxLength="4000" Nullable="false" />
+          <Property Name="MeterSerial" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="MIMEType" Type="varchar" MaxLength="4000" />
+          <Property Name="Size" Type="int" />
+          <Property Name="Path" Type="nvarchar" MaxLength="4000" />
+          <Property Name="UploadDate" Type="datetime" />
+        </EntityType>
+        <EntityType Name="t_Meter_Histories">
+          <Key>
+            <PropertyRef Name="HistoryID" />
+          </Key>
+          <Property Name="HistoryID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="SiteID" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="DateChanged" Type="datetime" Nullable="false" />
+          <Property Name="OldMeterSerial" Type="varchar" MaxLength="50" />
+          <Property Name="OldAccreditation" Type="varchar" MaxLength="50" />
+          <Property Name="OldIndex" Type="float" />
+          <Property Name="NewMeterSerial" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="NewAccreditation" Type="varchar" MaxLength="50" />
+          <Property Name="NewIndex" Type="float" />
+          <Property Name="Description" Type="nvarchar" MaxLength="4000" />
+        </EntityType>
+        <EntityType Name="t_Meters">
+          <Key>
+            <PropertyRef Name="Serial" />
+          </Key>
+          <Property Name="Serial" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="ReceiptDate" Type="datetime" />
+          <Property Name="Provider" Type="varchar" MaxLength="50" />
+          <Property Name="Marks" Type="varchar" MaxLength="50" />
+          <Property Name="Size" Type="smallint" />
+          <Property Name="Model" Type="varchar" MaxLength="50" />
+          <Property Name="Status" Type="varchar" MaxLength="50" />
+          <Property Name="Description" Type="nvarchar" MaxLength="4000" />
+          <Property Name="Installed" Type="bit" />
+          <Property Name="AccreditationDocument" Type="varchar" MaxLength="50" />
+          <Property Name="ApprovalDecision" Type="varchar" MaxLength="50" />
+          <Property Name="ApprovedDate" Type="datetime" />
+          <Property Name="Approved" Type="bit" />
+        </EntityType>
+        <EntityType Name="t_Roles">
+          <Key>
+            <PropertyRef Name="Role" />
+          </Key>
+          <Property Name="Role" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Description" Type="nvarchar" MaxLength="250" />
+        </EntityType>
+        <EntityType Name="t_Site_Availabilities">
+          <Key>
+            <PropertyRef Name="Availability" />
+          </Key>
+          <Property Name="Availability" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Description" Type="nvarchar" MaxLength="4000" />
+          <Property Name="Language" Type="nchar" MaxLength="10" />
+        </EntityType>
+        <EntityType Name="t_Site_Files">
+          <Key>
+            <PropertyRef Name="FileID" />
+          </Key>
+          <Property Name="FileID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="FileName" Type="nvarchar" MaxLength="4000" Nullable="false" />
+          <Property Name="SiteID" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="MIMEType" Type="varchar" MaxLength="4000" />
+          <Property Name="Size" Type="int" />
+          <Property Name="Path" Type="nvarchar" MaxLength="4000" />
+          <Property Name="UploadDate" Type="datetime" />
+        </EntityType>
+        <EntityType Name="t_Site_Status">
+          <Key>
+            <PropertyRef Name="Status" />
+          </Key>
+          <Property Name="Status" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Description" Type="nvarchar" MaxLength="4000" />
+          <Property Name="Language" Type="nchar" MaxLength="10" />
+        </EntityType>
+        <EntityType Name="t_Sites">
+          <Key>
+            <PropertyRef Name="SiteId" />
+          </Key>
+          <Property Name="SiteId" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="SiteAliasName" Type="nvarchar" MaxLength="250" />
+          <Property Name="Location" Type="nvarchar" MaxLength="4000" />
+          <Property Name="Latitude" Type="float" />
+          <Property Name="Longitude" Type="float" />
+          <Property Name="DisplayGroup" Type="varchar" MaxLength="50" />
+          <Property Name="Zoom" Type="tinyint" />
+          <Property Name="ConsumerId" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="LoggerId" Type="varchar" MaxLength="50" />
+          <Property Name="StartDay" Type="tinyint" />
+          <Property Name="Description" Type="nvarchar" MaxLength="4000" />
+          <Property Name="MeterSerial" Type="varchar" MaxLength="50" />
+          <Property Name="TransmitterSerial" Type="varchar" MaxLength="50" />
+          <Property Name="LoggerSerial" Type="varchar" MaxLength="50" />
+          <Property Name="MeterDateChanged" Type="datetime" />
+          <Property Name="TransmitterDateChanged" Type="datetime" />
+          <Property Name="LoggerDateChanged" Type="datetime" />
+          <Property Name="Availability" Type="varchar" MaxLength="50" />
+          <Property Name="Status" Type="varchar" MaxLength="50" />
+          <Property Name="Staffs" Type="varchar(max)" />
+          <Property Name="LabelAnchorX" Type="int" />
+          <Property Name="LabelAnchorY" Type="int" />
+          <Property Name="LabelLat" Type="float" />
+          <Property Name="LabelLng" Type="float" />
+          <Property Name="PipeSize" Type="nvarchar" MaxLength="50" />
+          <Property Name="SetDelayTime" Type="int" />
+          <Property Name="SetDiffValue" Type="float" />
+          <Property Name="Baseline" Type="float" />
+          <Property Name="DisplayOnGraph" Type="bit" />
+          <Property Name="DMA_In" Type="varchar" MaxLength="50" />
+          <Property Name="DMA_Out" Type="varchar" MaxLength="50" />
+          <Property Name="CodeDma" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="t_Staffs">
+          <Key>
+            <PropertyRef Name="StaffId" />
+          </Key>
+          <Property Name="StaffId" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="FirstName" Type="nvarchar" MaxLength="50" />
+          <Property Name="LastName" Type="nvarchar" MaxLength="250" />
+          <Property Name="Address" Type="nvarchar" MaxLength="4000" />
+          <Property Name="TelephoneNumber" Type="varchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="t_TakeSampleHistory">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="SiteID" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="TimeStamp" Type="datetime" Nullable="false" />
+          <Property Name="Status" Type="bit" Nullable="false" />
+          <Property Name="UserTake" Type="varchar" MaxLength="50" />
+          <Property Name="Type" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Description" Type="nvarchar" MaxLength="500" />
+          <Property Name="IsNotified" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="t_Transmitter_Files">
+          <Key>
+            <PropertyRef Name="FileID" />
+          </Key>
+          <Property Name="FileID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="FileName" Type="nvarchar" MaxLength="4000" Nullable="false" />
+          <Property Name="TransmitterSerial" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="MIMEType" Type="varchar" MaxLength="4000" />
+          <Property Name="Size" Type="int" />
+          <Property Name="Path" Type="nvarchar" MaxLength="4000" />
+          <Property Name="UploadDate" Type="datetime" />
+        </EntityType>
+        <EntityType Name="t_Transmitter_Histories">
+          <Key>
+            <PropertyRef Name="HistoryID" />
+          </Key>
+          <Property Name="HistoryID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="SiteID" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="DateChanged" Type="datetime" Nullable="false" />
+          <Property Name="OldTransmitterSerial" Type="varchar" MaxLength="50" />
+          <Property Name="OldAccreditation" Type="varchar" MaxLength="50" />
+          <Property Name="NewTransmitterSerial" Type="varchar" MaxLength="50" />
+          <Property Name="NewAccreditation" Type="varchar" MaxLength="50" />
+          <Property Name="Index" Type="float" />
+          <Property Name="Description" Type="nvarchar" MaxLength="4000" />
+        </EntityType>
+        <EntityType Name="t_Transmitters">
+          <Key>
+            <PropertyRef Name="Serial" />
+          </Key>
+          <Property Name="Serial" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="ReceiptDate" Type="datetime" />
+          <Property Name="Provider" Type="varchar" MaxLength="50" />
+          <Property Name="Marks" Type="varchar" MaxLength="50" />
+          <Property Name="Size" Type="smallint" />
+          <Property Name="Model" Type="varchar" MaxLength="50" />
+          <Property Name="Status" Type="varchar" MaxLength="50" />
+          <Property Name="Description" Type="nvarchar" MaxLength="4000" />
+          <Property Name="Installed" Type="bit" />
+          <Property Name="AccreditationDocument" Type="varchar" MaxLength="50" />
+          <Property Name="ApprovalDecision" Type="varchar" MaxLength="50" />
+          <Property Name="ApprovedDate" Type="datetime" />
+          <Property Name="Approved" Type="bit" />
+        </EntityType>
+        <EntityType Name="t_Units">
+          <Key>
+            <PropertyRef Name="Unit" />
+          </Key>
+          <Property Name="Unit" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Description" Type="nvarchar" MaxLength="4000" />
+        </EntityType>
+        <EntityType Name="t_Users">
+          <Key>
+            <PropertyRef Name="Username" />
+          </Key>
+          <Property Name="Username" Type="nvarchar" MaxLength="250" Nullable="false" />
+          <Property Name="Password" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Salt" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="StaffId" Type="varchar" MaxLength="50" />
+          <Property Name="ConsumerId" Type="varchar" MaxLength="50" />
+          <Property Name="Email" Type="nvarchar" MaxLength="250" Nullable="false" />
+          <Property Name="Role" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Active" Type="bit" />
+          <Property Name="TimeStamp" Type="datetime" />
+          <Property Name="Ip" Type="nvarchar" MaxLength="50" />
+          <Property Name="LoginTime" Type="int" />
+          <Property Name="Language" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'khawassco.dbo.v_HourlyData' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="v_HourlyData">
+          <Key>
+            <PropertyRef Name="SiteId" />
+            <PropertyRef Name="LoggerId" />
+            <PropertyRef Name="TimeStamp" />
+          </Key>
+          <Property Name="SiteId" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="SiteAliasName" Type="nvarchar" MaxLength="250" />
+          <Property Name="Location" Type="nvarchar" MaxLength="4000" />
+          <Property Name="LoggerId" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="TimeStamp" Type="datetime" Nullable="false" />
+          <Property Name="ForwardFlow" Type="float" />
+          <Property Name="ReverseFlow" Type="float" />
+          <Property Name="ForwardIndex" Type="float" />
+          <Property Name="ReverseIndex" Type="float" />
+          <Property Name="Pressure1" Type="float" />
+          <Property Name="Pressure2" Type="float" />
+          <Property Name="MinForwardFlow" Type="float" />
+          <Property Name="MaxForwardFlow" Type="float" />
+          <Property Name="MinReverseFlow" Type="float" />
+          <Property Name="MaxReverseFlow" Type="float" />
+          <Property Name="MinPressure1" Type="float" />
+          <Property Name="MaxPressure1" Type="float" />
+          <Property Name="MinPressure2" Type="float" />
+          <Property Name="MaxPressure2" Type="float" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'khawassco.dbo.vw_SiteChannels' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="vw_SiteChannels">
+          <Key>
+            <PropertyRef Name="ChannelId" />
+            <PropertyRef Name="ConsumerId" />
+            <PropertyRef Name="LoggerId" />
+            <PropertyRef Name="SiteId" />
+          </Key>
+          <Property Name="ChannelId" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="ChannelName" Type="nvarchar" MaxLength="50" />
+          <Property Name="Unit" Type="nvarchar" MaxLength="50" />
+          <Property Name="TimeStamp" Type="datetime" />
+          <Property Name="LastValue" Type="float" />
+          <Property Name="Location" Type="nvarchar" MaxLength="4000" />
+          <Property Name="Staffs" Type="varchar(max)" />
+          <Property Name="ConsumerId" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="LoggerId" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="SiteId" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="IndexTimeStamp" Type="datetime" />
+          <Property Name="LastIndex" Type="float" />
+          <Property Name="SiteAliasName" Type="nvarchar" MaxLength="250" />
+          <Property Name="Latitude" Type="float" />
+          <Property Name="Longitude" Type="float" />
+        </EntityType>
+        <Association Name="FK_t_Accreditations_t_Accreditation_Types">
+          <End Role="t_Accreditation_Types" Type="Self.t_Accreditation_Types" Multiplicity="0..1" />
+          <End Role="t_Accreditations" Type="Self.t_Accreditations" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_Accreditation_Types">
+              <PropertyRef Name="Type" />
+            </Principal>
+            <Dependent Role="t_Accreditations">
+              <PropertyRef Name="AccreditationType" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_t_Accreditations_t_Meters">
+          <End Role="t_Meters" Type="Self.t_Meters" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="t_Accreditations" Type="Self.t_Accreditations" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_Meters">
+              <PropertyRef Name="Serial" />
+            </Principal>
+            <Dependent Role="t_Accreditations">
+              <PropertyRef Name="MeterSerial" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_t_Accreditations_t_Transmitters">
+          <End Role="t_Transmitters" Type="Self.t_Transmitters" Multiplicity="0..1" />
+          <End Role="t_Accreditations" Type="Self.t_Accreditations" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_Transmitters">
+              <PropertyRef Name="Serial" />
+            </Principal>
+            <Dependent Role="t_Accreditations">
+              <PropertyRef Name="TransmitterSerial" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_t_Channel_Configurations_t_Logger_Configurations">
+          <End Role="t_Logger_Configurations" Type="Self.t_Logger_Configurations" Multiplicity="0..1" />
+          <End Role="t_Channel_Configurations" Type="Self.t_Channel_Configurations" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_Logger_Configurations">
+              <PropertyRef Name="LoggerId" />
+            </Principal>
+            <Dependent Role="t_Channel_Configurations">
+              <PropertyRef Name="LoggerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_t_Channel_Configurations_t_Units">
+          <End Role="t_Units" Type="Self.t_Units" Multiplicity="0..1" />
+          <End Role="t_Channel_Configurations" Type="Self.t_Channel_Configurations" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_Units">
+              <PropertyRef Name="Unit" />
+            </Principal>
+            <Dependent Role="t_Channel_Configurations">
+              <PropertyRef Name="Unit" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_t_Data_Complexes_t_Logger_Configurations">
+          <End Role="t_Logger_Configurations" Type="Self.t_Logger_Configurations" Multiplicity="1" />
+          <End Role="t_Data_Complexes" Type="Self.t_Data_Complexes" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_Logger_Configurations">
+              <PropertyRef Name="LoggerId" />
+            </Principal>
+            <Dependent Role="t_Data_Complexes">
+              <PropertyRef Name="LoggerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_t_Data_Raw_Indexes_t_Sites">
+          <End Role="t_Sites" Type="Self.t_Sites" Multiplicity="1" />
+          <End Role="t_Data_Raw_Indexes" Type="Self.t_Data_Raw_Indexes" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_Sites">
+              <PropertyRef Name="SiteId" />
+            </Principal>
+            <Dependent Role="t_Data_Raw_Indexes">
+              <PropertyRef Name="SiteId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_t_Logger_Files_t_Loggers">
+          <End Role="t_Loggers" Type="Self.t_Loggers" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="t_Logger_Files" Type="Self.t_Logger_Files" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_Loggers">
+              <PropertyRef Name="Serial" />
+            </Principal>
+            <Dependent Role="t_Logger_Files">
+              <PropertyRef Name="LoggerSerial" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_t_Logger_Histories_t_Loggers2">
+          <End Role="t_Loggers" Type="Self.t_Loggers" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="t_Logger_Histories" Type="Self.t_Logger_Histories" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_Loggers">
+              <PropertyRef Name="Serial" />
+            </Principal>
+            <Dependent Role="t_Logger_Histories">
+              <PropertyRef Name="NewLoggerSerial" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_t_Logger_Histories_t_Sites">
+          <End Role="t_Sites" Type="Self.t_Sites" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="t_Logger_Histories" Type="Self.t_Logger_Histories" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_Sites">
+              <PropertyRef Name="SiteId" />
+            </Principal>
+            <Dependent Role="t_Logger_Histories">
+              <PropertyRef Name="SiteID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_t_Meter_Files_t_Meters">
+          <End Role="t_Meters" Type="Self.t_Meters" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="t_Meter_Files" Type="Self.t_Meter_Files" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_Meters">
+              <PropertyRef Name="Serial" />
+            </Principal>
+            <Dependent Role="t_Meter_Files">
+              <PropertyRef Name="MeterSerial" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_t_Meter_Histories_t_Meters2">
+          <End Role="t_Meters" Type="Self.t_Meters" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="t_Meter_Histories" Type="Self.t_Meter_Histories" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_Meters">
+              <PropertyRef Name="Serial" />
+            </Principal>
+            <Dependent Role="t_Meter_Histories">
+              <PropertyRef Name="NewMeterSerial" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_t_Site_Files_t_Sites">
+          <End Role="t_Sites" Type="Self.t_Sites" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="t_Site_Files" Type="Self.t_Site_Files" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_Sites">
+              <PropertyRef Name="SiteId" />
+            </Principal>
+            <Dependent Role="t_Site_Files">
+              <PropertyRef Name="SiteID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_t_Sites_t_Consumers">
+          <End Role="t_Consumers" Type="Self.t_Consumers" Multiplicity="1" />
+          <End Role="t_Sites" Type="Self.t_Sites" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_Consumers">
+              <PropertyRef Name="ConsumerId" />
+            </Principal>
+            <Dependent Role="t_Sites">
+              <PropertyRef Name="ConsumerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_t_Sites_t_DisplayGroups1">
+          <End Role="t_DisplayGroups" Type="Self.t_DisplayGroups" Multiplicity="0..1" />
+          <End Role="t_Sites" Type="Self.t_Sites" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_DisplayGroups">
+              <PropertyRef Name="Group" />
+            </Principal>
+            <Dependent Role="t_Sites">
+              <PropertyRef Name="DisplayGroup" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_t_Sites_t_Logger_Configurations">
+          <End Role="t_Logger_Configurations" Type="Self.t_Logger_Configurations" Multiplicity="0..1" />
+          <End Role="t_Sites" Type="Self.t_Sites" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_Logger_Configurations">
+              <PropertyRef Name="LoggerId" />
+            </Principal>
+            <Dependent Role="t_Sites">
+              <PropertyRef Name="LoggerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_t_Sites_t_Loggers">
+          <End Role="t_Loggers" Type="Self.t_Loggers" Multiplicity="0..1" />
+          <End Role="t_Sites" Type="Self.t_Sites" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_Loggers">
+              <PropertyRef Name="Serial" />
+            </Principal>
+            <Dependent Role="t_Sites">
+              <PropertyRef Name="LoggerSerial" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_t_Sites_t_Meters">
+          <End Role="t_Meters" Type="Self.t_Meters" Multiplicity="0..1" />
+          <End Role="t_Sites" Type="Self.t_Sites" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_Meters">
+              <PropertyRef Name="Serial" />
+            </Principal>
+            <Dependent Role="t_Sites">
+              <PropertyRef Name="MeterSerial" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_t_Sites_t_Site_Availabilities">
+          <End Role="t_Site_Availabilities" Type="Self.t_Site_Availabilities" Multiplicity="0..1" />
+          <End Role="t_Sites" Type="Self.t_Sites" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_Site_Availabilities">
+              <PropertyRef Name="Availability" />
+            </Principal>
+            <Dependent Role="t_Sites">
+              <PropertyRef Name="Availability" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_t_Sites_t_Site_Status">
+          <End Role="t_Site_Status" Type="Self.t_Site_Status" Multiplicity="0..1" />
+          <End Role="t_Sites" Type="Self.t_Sites" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_Site_Status">
+              <PropertyRef Name="Status" />
+            </Principal>
+            <Dependent Role="t_Sites">
+              <PropertyRef Name="Status" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_t_Sites_t_Transmitters">
+          <End Role="t_Transmitters" Type="Self.t_Transmitters" Multiplicity="0..1" />
+          <End Role="t_Sites" Type="Self.t_Sites" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_Transmitters">
+              <PropertyRef Name="Serial" />
+            </Principal>
+            <Dependent Role="t_Sites">
+              <PropertyRef Name="TransmitterSerial" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_t_Transmitter_Files_t_Transmitters">
+          <End Role="t_Transmitters" Type="Self.t_Transmitters" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="t_Transmitter_Files" Type="Self.t_Transmitter_Files" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_Transmitters">
+              <PropertyRef Name="Serial" />
+            </Principal>
+            <Dependent Role="t_Transmitter_Files">
+              <PropertyRef Name="TransmitterSerial" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_t_Transmitter_Histories_t_Transmitters">
+          <End Role="t_Transmitters" Type="Self.t_Transmitters" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="t_Transmitter_Histories" Type="Self.t_Transmitter_Histories" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_Transmitters">
+              <PropertyRef Name="Serial" />
+            </Principal>
+            <Dependent Role="t_Transmitter_Histories">
+              <PropertyRef Name="NewTransmitterSerial" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_t_Users_t_Consumers">
+          <End Role="t_Consumers" Type="Self.t_Consumers" Multiplicity="0..1" />
+          <End Role="t_Users" Type="Self.t_Users" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_Consumers">
+              <PropertyRef Name="ConsumerId" />
+            </Principal>
+            <Dependent Role="t_Users">
+              <PropertyRef Name="ConsumerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_t_Users_t_Roles1">
+          <End Role="t_Roles" Type="Self.t_Roles" Multiplicity="1" />
+          <End Role="t_Users" Type="Self.t_Users" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_Roles">
+              <PropertyRef Name="Role" />
+            </Principal>
+            <Dependent Role="t_Users">
+              <PropertyRef Name="Role" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_t_Users_t_Staffs">
+          <End Role="t_Staffs" Type="Self.t_Staffs" Multiplicity="0..1" />
+          <End Role="t_Users" Type="Self.t_Users" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_Staffs">
+              <PropertyRef Name="StaffId" />
+            </Principal>
+            <Dependent Role="t_Users">
+              <PropertyRef Name="StaffId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Function Name="p_ComplexData_Select_Faster" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="p_ComplexData_Select_For_Consumer" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ConsumerId" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="p_ComplexData_Select_For_Staff" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="StaffId" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="p_Create_Data_Table" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ChannelId" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="p_Data_Logger_Get" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ChannelId" Type="varchar" Mode="In" />
+          <Parameter Name="StartDate" Type="datetime" Mode="In" />
+          <Parameter Name="EndDate" Type="datetime" Mode="In" />
+        </Function>
+        <Function Name="p_Drop_Data_Table" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="channelId" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="p_HourlyData_Select" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="SiteId" Type="varchar" Mode="In" />
+          <Parameter Name="StartDate" Type="datetime" Mode="In" />
+          <Parameter Name="EndDate" Type="datetime" Mode="In" />
+        </Function>
+        <Function Name="p_Index_Logger_Get" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ChannelId" Type="varchar" Mode="In" />
+          <Parameter Name="StartDate" Type="datetime" Mode="In" />
+          <Parameter Name="EndDate" Type="datetime" Mode="In" />
+        </Function>
+        <Function Name="ProductsAccessXMLInsertDataComplex" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ValidXMLInput" Type="xml" Mode="In" />
+        </Function>
+        <EntityContainer Name="DBModelStoreContainer">
+          <EntitySet Name="t_Accreditation_Types" EntityType="Self.t_Accreditation_Types" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="t_Accreditations" EntityType="Self.t_Accreditations" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="t_Channel_Configurations" EntityType="Self.t_Channel_Configurations" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="t_chu_ky_dma" EntityType="Self.t_chu_ky_dma" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="t_Consumers" EntityType="Self.t_Consumers" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="t_Data_Complexes" EntityType="Self.t_Data_Complexes" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="t_Data_Raw_Indexes" EntityType="Self.t_Data_Raw_Indexes" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="t_Device_Status" EntityType="Self.t_Device_Status" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="t_DisplayDma" EntityType="Self.t_DisplayDma" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="t_DisplayGroups" EntityType="Self.t_DisplayGroups" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="t_Emails" EntityType="Self.t_Emails" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="t_GroupChannel" EntityType="Self.t_GroupChannel" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="t_Logger_Configurations" EntityType="Self.t_Logger_Configurations" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="t_Logger_Files" EntityType="Self.t_Logger_Files" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="t_Logger_Histories" EntityType="Self.t_Logger_Histories" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="t_Loggers" EntityType="Self.t_Loggers" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="t_Meter_Files" EntityType="Self.t_Meter_Files" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="t_Meter_Histories" EntityType="Self.t_Meter_Histories" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="t_Meters" EntityType="Self.t_Meters" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="t_Roles" EntityType="Self.t_Roles" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="t_Site_Availabilities" EntityType="Self.t_Site_Availabilities" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="t_Site_Files" EntityType="Self.t_Site_Files" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="t_Site_Status" EntityType="Self.t_Site_Status" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="t_Sites" EntityType="Self.t_Sites" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="t_Staffs" EntityType="Self.t_Staffs" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="t_TakeSampleHistory" EntityType="Self.t_TakeSampleHistory" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="t_Transmitter_Files" EntityType="Self.t_Transmitter_Files" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="t_Transmitter_Histories" EntityType="Self.t_Transmitter_Histories" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="t_Transmitters" EntityType="Self.t_Transmitters" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="t_Units" EntityType="Self.t_Units" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="t_Users" EntityType="Self.t_Users" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="v_HourlyData" EntityType="Self.v_HourlyData" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+[v_HourlyData].[SiteId] AS [SiteId], 
+[v_HourlyData].[SiteAliasName] AS [SiteAliasName], 
+[v_HourlyData].[Location] AS [Location], 
+[v_HourlyData].[LoggerId] AS [LoggerId], 
+[v_HourlyData].[TimeStamp] AS [TimeStamp], 
+[v_HourlyData].[ForwardFlow] AS [ForwardFlow], 
+[v_HourlyData].[ReverseFlow] AS [ReverseFlow], 
+[v_HourlyData].[ForwardIndex] AS [ForwardIndex], 
+[v_HourlyData].[ReverseIndex] AS [ReverseIndex], 
+[v_HourlyData].[Pressure1] AS [Pressure1], 
+[v_HourlyData].[Pressure2] AS [Pressure2], 
+[v_HourlyData].[MinForwardFlow] AS [MinForwardFlow], 
+[v_HourlyData].[MaxForwardFlow] AS [MaxForwardFlow], 
+[v_HourlyData].[MinReverseFlow] AS [MinReverseFlow], 
+[v_HourlyData].[MaxReverseFlow] AS [MaxReverseFlow], 
+[v_HourlyData].[MinPressure1] AS [MinPressure1], 
+[v_HourlyData].[MaxPressure1] AS [MaxPressure1], 
+[v_HourlyData].[MinPressure2] AS [MinPressure2], 
+[v_HourlyData].[MaxPressure2] AS [MaxPressure2]
+FROM [dbo].[v_HourlyData] AS [v_HourlyData]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="vw_SiteChannels" EntityType="Self.vw_SiteChannels" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+[vw_SiteChannels].[ChannelId] AS [ChannelId], 
+[vw_SiteChannels].[ChannelName] AS [ChannelName], 
+[vw_SiteChannels].[Unit] AS [Unit], 
+[vw_SiteChannels].[TimeStamp] AS [TimeStamp], 
+[vw_SiteChannels].[LastValue] AS [LastValue], 
+[vw_SiteChannels].[Location] AS [Location], 
+[vw_SiteChannels].[Staffs] AS [Staffs], 
+[vw_SiteChannels].[ConsumerId] AS [ConsumerId], 
+[vw_SiteChannels].[LoggerId] AS [LoggerId], 
+[vw_SiteChannels].[SiteId] AS [SiteId], 
+[vw_SiteChannels].[IndexTimeStamp] AS [IndexTimeStamp], 
+[vw_SiteChannels].[LastIndex] AS [LastIndex], 
+[vw_SiteChannels].[SiteAliasName] AS [SiteAliasName], 
+[vw_SiteChannels].[Latitude] AS [Latitude], 
+[vw_SiteChannels].[Longitude] AS [Longitude]
+FROM [dbo].[vw_SiteChannels] AS [vw_SiteChannels]</DefiningQuery>
+          </EntitySet>
+          <AssociationSet Name="FK_t_Accreditations_t_Accreditation_Types" Association="Self.FK_t_Accreditations_t_Accreditation_Types">
+            <End Role="t_Accreditation_Types" EntitySet="t_Accreditation_Types" />
+            <End Role="t_Accreditations" EntitySet="t_Accreditations" />
+          </AssociationSet>
+          <AssociationSet Name="FK_t_Accreditations_t_Meters" Association="Self.FK_t_Accreditations_t_Meters">
+            <End Role="t_Meters" EntitySet="t_Meters" />
+            <End Role="t_Accreditations" EntitySet="t_Accreditations" />
+          </AssociationSet>
+          <AssociationSet Name="FK_t_Accreditations_t_Transmitters" Association="Self.FK_t_Accreditations_t_Transmitters">
+            <End Role="t_Transmitters" EntitySet="t_Transmitters" />
+            <End Role="t_Accreditations" EntitySet="t_Accreditations" />
+          </AssociationSet>
+          <AssociationSet Name="FK_t_Channel_Configurations_t_Logger_Configurations" Association="Self.FK_t_Channel_Configurations_t_Logger_Configurations">
+            <End Role="t_Logger_Configurations" EntitySet="t_Logger_Configurations" />
+            <End Role="t_Channel_Configurations" EntitySet="t_Channel_Configurations" />
+          </AssociationSet>
+          <AssociationSet Name="FK_t_Channel_Configurations_t_Units" Association="Self.FK_t_Channel_Configurations_t_Units">
+            <End Role="t_Units" EntitySet="t_Units" />
+            <End Role="t_Channel_Configurations" EntitySet="t_Channel_Configurations" />
+          </AssociationSet>
+          <AssociationSet Name="FK_t_Data_Complexes_t_Logger_Configurations" Association="Self.FK_t_Data_Complexes_t_Logger_Configurations">
+            <End Role="t_Logger_Configurations" EntitySet="t_Logger_Configurations" />
+            <End Role="t_Data_Complexes" EntitySet="t_Data_Complexes" />
+          </AssociationSet>
+          <AssociationSet Name="FK_t_Data_Raw_Indexes_t_Sites" Association="Self.FK_t_Data_Raw_Indexes_t_Sites">
+            <End Role="t_Sites" EntitySet="t_Sites" />
+            <End Role="t_Data_Raw_Indexes" EntitySet="t_Data_Raw_Indexes" />
+          </AssociationSet>
+          <AssociationSet Name="FK_t_Logger_Files_t_Loggers" Association="Self.FK_t_Logger_Files_t_Loggers">
+            <End Role="t_Loggers" EntitySet="t_Loggers" />
+            <End Role="t_Logger_Files" EntitySet="t_Logger_Files" />
+          </AssociationSet>
+          <AssociationSet Name="FK_t_Logger_Histories_t_Loggers2" Association="Self.FK_t_Logger_Histories_t_Loggers2">
+            <End Role="t_Loggers" EntitySet="t_Loggers" />
+            <End Role="t_Logger_Histories" EntitySet="t_Logger_Histories" />
+          </AssociationSet>
+          <AssociationSet Name="FK_t_Logger_Histories_t_Sites" Association="Self.FK_t_Logger_Histories_t_Sites">
+            <End Role="t_Sites" EntitySet="t_Sites" />
+            <End Role="t_Logger_Histories" EntitySet="t_Logger_Histories" />
+          </AssociationSet>
+          <AssociationSet Name="FK_t_Meter_Files_t_Meters" Association="Self.FK_t_Meter_Files_t_Meters">
+            <End Role="t_Meters" EntitySet="t_Meters" />
+            <End Role="t_Meter_Files" EntitySet="t_Meter_Files" />
+          </AssociationSet>
+          <AssociationSet Name="FK_t_Meter_Histories_t_Meters2" Association="Self.FK_t_Meter_Histories_t_Meters2">
+            <End Role="t_Meters" EntitySet="t_Meters" />
+            <End Role="t_Meter_Histories" EntitySet="t_Meter_Histories" />
+          </AssociationSet>
+          <AssociationSet Name="FK_t_Site_Files_t_Sites" Association="Self.FK_t_Site_Files_t_Sites">
+            <End Role="t_Sites" EntitySet="t_Sites" />
+            <End Role="t_Site_Files" EntitySet="t_Site_Files" />
+          </AssociationSet>
+          <AssociationSet Name="FK_t_Sites_t_Consumers" Association="Self.FK_t_Sites_t_Consumers">
+            <End Role="t_Consumers" EntitySet="t_Consumers" />
+            <End Role="t_Sites" EntitySet="t_Sites" />
+          </AssociationSet>
+          <AssociationSet Name="FK_t_Sites_t_DisplayGroups1" Association="Self.FK_t_Sites_t_DisplayGroups1">
+            <End Role="t_DisplayGroups" EntitySet="t_DisplayGroups" />
+            <End Role="t_Sites" EntitySet="t_Sites" />
+          </AssociationSet>
+          <AssociationSet Name="FK_t_Sites_t_Logger_Configurations" Association="Self.FK_t_Sites_t_Logger_Configurations">
+            <End Role="t_Logger_Configurations" EntitySet="t_Logger_Configurations" />
+            <End Role="t_Sites" EntitySet="t_Sites" />
+          </AssociationSet>
+          <AssociationSet Name="FK_t_Sites_t_Loggers" Association="Self.FK_t_Sites_t_Loggers">
+            <End Role="t_Loggers" EntitySet="t_Loggers" />
+            <End Role="t_Sites" EntitySet="t_Sites" />
+          </AssociationSet>
+          <AssociationSet Name="FK_t_Sites_t_Meters" Association="Self.FK_t_Sites_t_Meters">
+            <End Role="t_Meters" EntitySet="t_Meters" />
+            <End Role="t_Sites" EntitySet="t_Sites" />
+          </AssociationSet>
+          <AssociationSet Name="FK_t_Sites_t_Site_Availabilities" Association="Self.FK_t_Sites_t_Site_Availabilities">
+            <End Role="t_Site_Availabilities" EntitySet="t_Site_Availabilities" />
+            <End Role="t_Sites" EntitySet="t_Sites" />
+          </AssociationSet>
+          <AssociationSet Name="FK_t_Sites_t_Site_Status" Association="Self.FK_t_Sites_t_Site_Status">
+            <End Role="t_Site_Status" EntitySet="t_Site_Status" />
+            <End Role="t_Sites" EntitySet="t_Sites" />
+          </AssociationSet>
+          <AssociationSet Name="FK_t_Sites_t_Transmitters" Association="Self.FK_t_Sites_t_Transmitters">
+            <End Role="t_Transmitters" EntitySet="t_Transmitters" />
+            <End Role="t_Sites" EntitySet="t_Sites" />
+          </AssociationSet>
+          <AssociationSet Name="FK_t_Transmitter_Files_t_Transmitters" Association="Self.FK_t_Transmitter_Files_t_Transmitters">
+            <End Role="t_Transmitters" EntitySet="t_Transmitters" />
+            <End Role="t_Transmitter_Files" EntitySet="t_Transmitter_Files" />
+          </AssociationSet>
+          <AssociationSet Name="FK_t_Transmitter_Histories_t_Transmitters" Association="Self.FK_t_Transmitter_Histories_t_Transmitters">
+            <End Role="t_Transmitters" EntitySet="t_Transmitters" />
+            <End Role="t_Transmitter_Histories" EntitySet="t_Transmitter_Histories" />
+          </AssociationSet>
+          <AssociationSet Name="FK_t_Users_t_Consumers" Association="Self.FK_t_Users_t_Consumers">
+            <End Role="t_Consumers" EntitySet="t_Consumers" />
+            <End Role="t_Users" EntitySet="t_Users" />
+          </AssociationSet>
+          <AssociationSet Name="FK_t_Users_t_Roles1" Association="Self.FK_t_Users_t_Roles1">
+            <End Role="t_Roles" EntitySet="t_Roles" />
+            <End Role="t_Users" EntitySet="t_Users" />
+          </AssociationSet>
+          <AssociationSet Name="FK_t_Users_t_Staffs" Association="Self.FK_t_Users_t_Staffs">
+            <End Role="t_Staffs" EntitySet="t_Staffs" />
+            <End Role="t_Users" EntitySet="t_Users" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="DBModel" Alias="Self" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+        <EntityContainer Name="DBEntities" annotation:LazyLoadingEnabled="true">
+          <FunctionImport Name="p_Create_Data_Table">
+          <Parameter Name="ChannelId" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="p_Data_Logger_Get">
+            <Parameter Name="ChannelId" Mode="In" Type="String" />
+            <Parameter Name="StartDate" Mode="In" Type="DateTime" />
+            <Parameter Name="EndDate" Mode="In" Type="DateTime" />
+          </FunctionImport>
+          <FunctionImport Name="p_Drop_Data_Table">
+          <Parameter Name="channelId" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="p_Index_Logger_Get">
+            <Parameter Name="ChannelId" Mode="In" Type="String" />
+            <Parameter Name="StartDate" Mode="In" Type="DateTime" />
+            <Parameter Name="EndDate" Mode="In" Type="DateTime" />
+          </FunctionImport>
+          <FunctionImport Name="p_HourlyData_Select" ReturnType="Collection(DBModel.HourlyData)">
+            <Parameter Name="SiteId" Mode="In" Type="String" />
+            <Parameter Name="StartDate" Mode="In" Type="DateTime" />
+            <Parameter Name="EndDate" Mode="In" Type="DateTime" />
+          </FunctionImport>
+          <FunctionImport Name="p_ComplexData_Select" ReturnType="Collection(DBModel.p_ComplexData_Select_Result)" />
+          <FunctionImport Name="p_ComplexData_Select_Faster" />
+          <FunctionImport Name="p_ComplexData_Select_For_Consumer">
+          <Parameter Name="ConsumerId" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="p_ComplexData_Select_For_Staff">
+          <Parameter Name="StaffId" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="ProductsAccessXMLInsertDataComplex">
+          <Parameter Name="ValidXMLInput" Mode="In" Type="String" />
+          </FunctionImport>
+          <EntitySet Name="t_Accreditation_Types" EntityType="DBModel.t_Accreditation_Types" />
+          <EntitySet Name="t_Accreditations" EntityType="DBModel.t_Accreditations" />
+          <EntitySet Name="t_Consumers" EntityType="DBModel.t_Consumers" />
+          <EntitySet Name="t_Channel_Configurations" EntityType="DBModel.t_Channel_Configurations" />
+          <EntitySet Name="t_Data_Complexes" EntityType="DBModel.t_Data_Complexes" />
+          <EntitySet Name="t_Data_Raw_Indexes" EntityType="DBModel.t_Data_Raw_Indexes" />
+          <EntitySet Name="t_DisplayGroups" EntityType="DBModel.t_DisplayGroups" />
+          <EntitySet Name="t_Emails" EntityType="DBModel.t_Emails" />
+          <EntitySet Name="t_Logger_Configurations" EntityType="DBModel.t_Logger_Configurations" />
+          <EntitySet Name="t_Logger_Files" EntityType="DBModel.t_Logger_Files" />
+          <EntitySet Name="t_Logger_Histories" EntityType="DBModel.t_Logger_Histories" />
+          <EntitySet Name="t_Loggers" EntityType="DBModel.t_Loggers" />
+          <EntitySet Name="t_Meter_Files" EntityType="DBModel.t_Meter_Files" />
+          <EntitySet Name="t_Meter_Histories" EntityType="DBModel.t_Meter_Histories" />
+          <EntitySet Name="t_Meters" EntityType="DBModel.t_Meters" />
+          <EntitySet Name="t_Roles" EntityType="DBModel.t_Roles" />
+          <EntitySet Name="t_Site_Availabilities" EntityType="DBModel.t_Site_Availabilities" />
+          <EntitySet Name="t_Site_Files" EntityType="DBModel.t_Site_Files" />
+          <EntitySet Name="t_Site_Status" EntityType="DBModel.t_Site_Status" />
+          <EntitySet Name="t_Staffs" EntityType="DBModel.t_Staffs" />
+          <EntitySet Name="t_Transmitter_Files" EntityType="DBModel.t_Transmitter_Files" />
+          <EntitySet Name="t_Transmitter_Histories" EntityType="DBModel.t_Transmitter_Histories" />
+          <EntitySet Name="t_Transmitters" EntityType="DBModel.t_Transmitters" />
+          <EntitySet Name="t_Units" EntityType="DBModel.t_Units" />
+          <EntitySet Name="t_Users" EntityType="DBModel.t_Users" />
+          <AssociationSet Name="FK_t_Accreditations_t_Accreditation_Types" Association="DBModel.FK_t_Accreditations_t_Accreditation_Types">
+            <End Role="t_Accreditation_Types" EntitySet="t_Accreditation_Types" />
+            <End Role="t_Accreditations" EntitySet="t_Accreditations" />
+          </AssociationSet>
+          <AssociationSet Name="FK_t_Accreditations_t_Meters" Association="DBModel.FK_t_Accreditations_t_Meters">
+            <End Role="t_Meters" EntitySet="t_Meters" />
+            <End Role="t_Accreditations" EntitySet="t_Accreditations" />
+          </AssociationSet>
+          <AssociationSet Name="FK_t_Accreditations_t_Transmitters" Association="DBModel.FK_t_Accreditations_t_Transmitters">
+            <End Role="t_Transmitters" EntitySet="t_Transmitters" />
+            <End Role="t_Accreditations" EntitySet="t_Accreditations" />
+          </AssociationSet>
+          <AssociationSet Name="FK_t_Users_t_Consumers" Association="DBModel.FK_t_Users_t_Consumers">
+            <End Role="t_Consumers" EntitySet="t_Consumers" />
+            <End Role="t_Users" EntitySet="t_Users" />
+          </AssociationSet>
+          <AssociationSet Name="FK_t_Channel_Configurations_t_Logger_Configurations" Association="DBModel.FK_t_Channel_Configurations_t_Logger_Configurations">
+            <End Role="t_Logger_Configurations" EntitySet="t_Logger_Configurations" />
+            <End Role="t_Channel_Configurations" EntitySet="t_Channel_Configurations" />
+          </AssociationSet>
+          <AssociationSet Name="FK_t_Channel_Configurations_t_Units" Association="DBModel.FK_t_Channel_Configurations_t_Units">
+            <End Role="t_Units" EntitySet="t_Units" />
+            <End Role="t_Channel_Configurations" EntitySet="t_Channel_Configurations" />
+          </AssociationSet>
+          <AssociationSet Name="FK_t_Data_Complexes_t_Logger_Configurations" Association="DBModel.FK_t_Data_Complexes_t_Logger_Configurations">
+            <End Role="t_Logger_Configurations" EntitySet="t_Logger_Configurations" />
+            <End Role="t_Data_Complexes" EntitySet="t_Data_Complexes" />
+          </AssociationSet>
+          <AssociationSet Name="FK_t_Logger_Files_t_Loggers" Association="DBModel.FK_t_Logger_Files_t_Loggers">
+            <End Role="t_Loggers" EntitySet="t_Loggers" />
+            <End Role="t_Logger_Files" EntitySet="t_Logger_Files" />
+          </AssociationSet>
+          <AssociationSet Name="FK_t_Logger_Histories_t_Loggers2" Association="DBModel.FK_t_Logger_Histories_t_Loggers2">
+            <End Role="t_Loggers" EntitySet="t_Loggers" />
+            <End Role="t_Logger_Histories" EntitySet="t_Logger_Histories" />
+          </AssociationSet>
+          <AssociationSet Name="FK_t_Meter_Files_t_Meters" Association="DBModel.FK_t_Meter_Files_t_Meters">
+            <End Role="t_Meters" EntitySet="t_Meters" />
+            <End Role="t_Meter_Files" EntitySet="t_Meter_Files" />
+          </AssociationSet>
+          <AssociationSet Name="FK_t_Meter_Histories_t_Meters2" Association="DBModel.FK_t_Meter_Histories_t_Meters2">
+            <End Role="t_Meters" EntitySet="t_Meters" />
+            <End Role="t_Meter_Histories" EntitySet="t_Meter_Histories" />
+          </AssociationSet>
+          <AssociationSet Name="FK_t_Users_t_Roles1" Association="DBModel.FK_t_Users_t_Roles1">
+            <End Role="t_Roles" EntitySet="t_Roles" />
+            <End Role="t_Users" EntitySet="t_Users" />
+          </AssociationSet>
+          <AssociationSet Name="FK_t_Users_t_Staffs" Association="DBModel.FK_t_Users_t_Staffs">
+            <End Role="t_Staffs" EntitySet="t_Staffs" />
+            <End Role="t_Users" EntitySet="t_Users" />
+          </AssociationSet>
+          <AssociationSet Name="FK_t_Transmitter_Files_t_Transmitters" Association="DBModel.FK_t_Transmitter_Files_t_Transmitters">
+            <End Role="t_Transmitters" EntitySet="t_Transmitters" />
+            <End Role="t_Transmitter_Files" EntitySet="t_Transmitter_Files" />
+          </AssociationSet>
+          <AssociationSet Name="FK_t_Transmitter_Histories_t_Transmitters" Association="DBModel.FK_t_Transmitter_Histories_t_Transmitters">
+            <End Role="t_Transmitters" EntitySet="t_Transmitters" />
+            <End Role="t_Transmitter_Histories" EntitySet="t_Transmitter_Histories" />
+          </AssociationSet>
+          <EntitySet Name="t_GroupChannel" EntityType="DBModel.t_GroupChannel" />
+          <EntitySet Name="t_chu_ky_dma" EntityType="DBModel.t_chu_ky_dma" />
+          <EntitySet Name="t_DisplayDma" EntityType="DBModel.t_DisplayDma" />
+          <EntitySet Name="v_HourlyData" EntityType="DBModel.v_HourlyData" />
+          <EntitySet Name="t_Sites" EntityType="DBModel.t_Sites" />
+          <EntitySet Name="vw_SiteChannels" EntityType="DBModel.vw_SiteChannels" />
+          <AssociationSet Name="FK_t_Sites_t_Consumers" Association="DBModel.FK_t_Sites_t_Consumers">
+            <End Role="t_Consumers" EntitySet="t_Consumers" />
+            <End Role="t_Sites" EntitySet="t_Sites" />
+          </AssociationSet>
+          <AssociationSet Name="FK_t_Data_Raw_Indexes_t_Sites" Association="DBModel.FK_t_Data_Raw_Indexes_t_Sites">
+            <End Role="t_Sites" EntitySet="t_Sites" />
+            <End Role="t_Data_Raw_Indexes" EntitySet="t_Data_Raw_Indexes" />
+          </AssociationSet>
+          <AssociationSet Name="FK_t_Sites_t_DisplayGroups1" Association="DBModel.FK_t_Sites_t_DisplayGroups1">
+            <End Role="t_DisplayGroups" EntitySet="t_DisplayGroups" />
+            <End Role="t_Sites" EntitySet="t_Sites" />
+          </AssociationSet>
+          <AssociationSet Name="FK_t_Sites_t_Logger_Configurations" Association="DBModel.FK_t_Sites_t_Logger_Configurations">
+            <End Role="t_Logger_Configurations" EntitySet="t_Logger_Configurations" />
+            <End Role="t_Sites" EntitySet="t_Sites" />
+          </AssociationSet>
+          <AssociationSet Name="FK_t_Logger_Histories_t_Sites" Association="DBModel.FK_t_Logger_Histories_t_Sites">
+            <End Role="t_Sites" EntitySet="t_Sites" />
+            <End Role="t_Logger_Histories" EntitySet="t_Logger_Histories" />
+          </AssociationSet>
+          <AssociationSet Name="FK_t_Sites_t_Loggers" Association="DBModel.FK_t_Sites_t_Loggers">
+            <End Role="t_Loggers" EntitySet="t_Loggers" />
+            <End Role="t_Sites" EntitySet="t_Sites" />
+          </AssociationSet>
+          <AssociationSet Name="FK_t_Sites_t_Meters" Association="DBModel.FK_t_Sites_t_Meters">
+            <End Role="t_Meters" EntitySet="t_Meters" />
+            <End Role="t_Sites" EntitySet="t_Sites" />
+          </AssociationSet>
+          <AssociationSet Name="FK_t_Sites_t_Site_Availabilities" Association="DBModel.FK_t_Sites_t_Site_Availabilities">
+            <End Role="t_Site_Availabilities" EntitySet="t_Site_Availabilities" />
+            <End Role="t_Sites" EntitySet="t_Sites" />
+          </AssociationSet>
+          <AssociationSet Name="FK_t_Site_Files_t_Sites" Association="DBModel.FK_t_Site_Files_t_Sites">
+            <End Role="t_Sites" EntitySet="t_Sites" />
+            <End Role="t_Site_Files" EntitySet="t_Site_Files" />
+          </AssociationSet>
+          <AssociationSet Name="FK_t_Sites_t_Site_Status" Association="DBModel.FK_t_Sites_t_Site_Status">
+            <End Role="t_Site_Status" EntitySet="t_Site_Status" />
+            <End Role="t_Sites" EntitySet="t_Sites" />
+          </AssociationSet>
+          <AssociationSet Name="FK_t_Sites_t_Transmitters" Association="DBModel.FK_t_Sites_t_Transmitters">
+            <End Role="t_Transmitters" EntitySet="t_Transmitters" />
+            <End Role="t_Sites" EntitySet="t_Sites" />
+          </AssociationSet>
+          <EntitySet Name="t_Device_Status" EntityType="DBModel.t_Device_Status" />
+          <EntitySet Name="t_TakeSampleHistory" EntityType="DBModel.t_TakeSampleHistory" />
+          </EntityContainer>
+        <ComplexType Name="t_Logger_Data" >
+          <Property Type="DateTime" Name="TimeStamp" Nullable="false" />
+          <Property Type="Double" Name="Value" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="HourlyData">
+          <Property Type="String" Name="SiteId" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="SiteAliasName" Nullable="true" MaxLength="250" />
+          <Property Type="String" Name="Location" Nullable="true" MaxLength="4000" />
+          <Property Type="String" Name="LoggerId" Nullable="false" MaxLength="50" />
+          <Property Type="DateTime" Name="TimeStamp" Nullable="false" Precision="23" />
+          <Property Type="Double" Name="ForwardFlow" Nullable="true" />
+          <Property Type="Double" Name="ReverseFlow" Nullable="true" />
+          <Property Type="Double" Name="ForwardIndex" Nullable="true" />
+          <Property Type="Double" Name="ReverseIndex" Nullable="true" />
+          <Property Type="Double" Name="Pressure1" Nullable="true" />
+          <Property Type="Double" Name="Pressure2" Nullable="true" />
+          <Property Type="Double" Name="MinForwardFlow" Nullable="true" />
+          <Property Type="Double" Name="MaxForwardFlow" Nullable="true" />
+          <Property Type="Double" Name="MinReverseFlow" Nullable="true" />
+          <Property Type="Double" Name="MaxReverseFlow" Nullable="true" />
+          <Property Type="Double" Name="MinPressure1" Nullable="true" />
+          <Property Type="Double" Name="MaxPressure1" Nullable="true" />
+          <Property Type="Double" Name="MinPressure2" Nullable="true" />
+          <Property Type="Double" Name="MaxPressure2" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="ComplexData" >
+          <Property Type="Int32" Name="Nr" Nullable="false" />
+          <Property Type="String" Name="SiteId" Nullable="false" />
+          <Property Type="String" Name="SiteAliasName" Nullable="true" />
+          <Property Type="String" Name="Location" Nullable="true" />
+          <Property Type="String" Name="LoggerId" Nullable="false" />
+          <Property Type="DateTime" Name="TimeStamp" annotation:StoreGeneratedPattern="None" Nullable="true" />
+          <Property Type="Double" Name="ForwardFlow" Nullable="true" />
+          <Property Type="Double" Name="ReverseFlow" Nullable="true" />
+          <Property Type="Double" Name="Pressure1" Nullable="true" />
+          <Property Type="Double" Name="Pressure2" Nullable="true" />
+          <Property Type="Double" Name="ForwardIndex" Nullable="true" />
+          <Property Type="Double" Name="ReverseIndex" Nullable="true" />
+          <Property Type="Double" Name="NetIndex" Nullable="true" />
+          <Property Type="String" Name="Alarm" Nullable="true" />
+          <Property Type="String" Name="Pressure1Unit" Nullable="true" />
+          <Property Type="String" Name="Pressure2Unit" Nullable="true" />
+          <Property Type="String" Name="ForwardFlowUnit" Nullable="true" />
+          <Property Type="String" Name="ReverseFlowUnit" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="p_ComplexData_Select_Result">
+          <Property Type="String" Name="SiteAliasName" Nullable="true" MaxLength="250" />
+          <Property Type="String" Name="Location" Nullable="true" MaxLength="4000" />
+          <Property Type="DateTime" Name="TimeStamp" Nullable="false" Precision="23" />
+          <Property Type="Double" Name="Pressure1" Nullable="true" />
+          <Property Type="Double" Name="Pressure2" Nullable="true" />
+          <Property Type="Double" Name="ForwardFlow" Nullable="true" />
+          <Property Type="Double" Name="ReverseFlow" Nullable="true" />
+          <Property Type="Double" Name="ForwardIndex" Nullable="true" />
+          <Property Type="Double" Name="ReverseIndex" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="p_ComplexData_Select1_Result">
+          <Property Type="String" Name="SiteAliasName" Nullable="true" MaxLength="250" />
+          <Property Type="String" Name="Location" Nullable="true" MaxLength="4000" />
+          <Property Type="DateTime" Name="TimeStamp" Nullable="false" Precision="23" />
+          <Property Type="Double" Name="Pressure1" Nullable="true" />
+          <Property Type="Double" Name="Pressure2" Nullable="true" />
+          <Property Type="Double" Name="ForwardFlow" Nullable="true" />
+          <Property Type="Double" Name="ReverseFlow" Nullable="true" />
+          <Property Type="Double" Name="ForwardIndex" Nullable="true" />
+          <Property Type="Double" Name="ReverseIndex" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="p_HourlyData_Select1_Result">
+          <Property Type="String" Name="SiteId" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="SiteAliasName" Nullable="true" MaxLength="250" />
+          <Property Type="String" Name="Location" Nullable="true" MaxLength="4000" />
+          <Property Type="String" Name="LoggerId" Nullable="false" MaxLength="50" />
+          <Property Type="DateTime" Name="TimeStamp" Nullable="false" Precision="23" />
+          <Property Type="Double" Name="ForwardFlow" Nullable="true" />
+          <Property Type="Double" Name="ReverseFlow" Nullable="true" />
+          <Property Type="Double" Name="ForwardIndex" Nullable="true" />
+          <Property Type="Double" Name="ReverseIndex" Nullable="true" />
+          <Property Type="Double" Name="Pressure1" Nullable="true" />
+          <Property Type="Double" Name="Pressure2" Nullable="true" />
+          <Property Type="Double" Name="MinForwardFlow" Nullable="true" />
+          <Property Type="Double" Name="MaxForwardFlow" Nullable="true" />
+          <Property Type="Double" Name="MinReverseFlow" Nullable="true" />
+          <Property Type="Double" Name="MaxReverseFlow" Nullable="true" />
+          <Property Type="Double" Name="MinPressure1" Nullable="true" />
+          <Property Type="Double" Name="MaxPressure1" Nullable="true" />
+          <Property Type="Double" Name="MinPressure2" Nullable="true" />
+          <Property Type="Double" Name="MaxPressure2" Nullable="true" />
+        </ComplexType>
+        <EntityType Name="t_Accreditation_Types">
+          <Key>
+            <PropertyRef Name="Type" />
+          </Key>
+          <Property Type="String" Name="Type" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="Description" MaxLength="4000" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="t_Accreditations" Relationship="DBModel.FK_t_Accreditations_t_Accreditation_Types" FromRole="t_Accreditation_Types" ToRole="t_Accreditations" />
+        </EntityType>
+        <EntityType Name="t_Accreditations">
+          <Key>
+            <PropertyRef Name="AccreditationDocument" />
+          </Key>
+          <Property Type="String" Name="AccreditationDocument" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="MeterSerial" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="TransmitterSerial" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="AccreditationType" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="AccreditationDate" Nullable="false" Precision="3" />
+          <Property Type="DateTime" Name="ExpiryDate" Precision="3" />
+          <Property Type="String" Name="Description" MaxLength="4000" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="t_Accreditation_Types" Relationship="DBModel.FK_t_Accreditations_t_Accreditation_Types" FromRole="t_Accreditations" ToRole="t_Accreditation_Types" />
+          <NavigationProperty Name="t_Meters" Relationship="DBModel.FK_t_Accreditations_t_Meters" FromRole="t_Accreditations" ToRole="t_Meters" />
+          <NavigationProperty Name="t_Transmitters" Relationship="DBModel.FK_t_Accreditations_t_Transmitters" FromRole="t_Accreditations" ToRole="t_Transmitters" />
+        </EntityType>
+        <EntityType Name="t_Consumers">
+          <Key>
+            <PropertyRef Name="ConsumerId" />
+          </Key>
+          <Property Type="String" Name="ConsumerId" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="Byte" Name="Zoom" />
+          <Property Type="String" Name="Description" MaxLength="4000" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="t_Users" Relationship="DBModel.FK_t_Users_t_Consumers" FromRole="t_Consumers" ToRole="t_Users" />
+          <NavigationProperty Name="t_Sites" Relationship="DBModel.FK_t_Sites_t_Consumers" FromRole="t_Consumers" ToRole="t_Sites" />
+        </EntityType>
+        <EntityType Name="t_Channel_Configurations">
+          <Key>
+            <PropertyRef Name="ChannelId" />
+          </Key>
+          <Property Type="String" Name="ChannelId" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="LoggerId" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ChannelName" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Type="String" Name="Unit" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Type="String" Name="Description" MaxLength="4000" FixedLength="false" Unicode="true" />
+          <Property Type="Boolean" Name="Pressure1" />
+          <Property Type="Boolean" Name="Pressure2" />
+          <Property Type="Boolean" Name="ForwardFlow" />
+          <Property Type="Boolean" Name="ChannelOther" />
+          <Property Type="Boolean" Name="ReverseFlow" />
+          <Property Type="DateTime" Name="TimeStamp" Precision="3" />
+          <Property Type="Double" Name="LastValue" />
+          <Property Type="DateTime" Name="IndexTimeStamp" Precision="3" />
+          <Property Type="Double" Name="LastIndex" />
+          <Property Type="Boolean" Name="DisplayOnLabel" />
+          <NavigationProperty Name="t_Logger_Configurations" Relationship="DBModel.FK_t_Channel_Configurations_t_Logger_Configurations" FromRole="t_Channel_Configurations" ToRole="t_Logger_Configurations" />
+          <NavigationProperty Name="t_Units" Relationship="DBModel.FK_t_Channel_Configurations_t_Units" FromRole="t_Channel_Configurations" ToRole="t_Units" />
+          <Property Name="basemin" Type="Double" />
+          <Property Name="basemax" Type="Double" />
+          <Property Name="GroupChannel" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="DisplayOnGraph" Type="Boolean" />
+          <Property Name="Baseline" Type="Double" />
+          <Property Name="StatusViewAlarm" Type="Boolean" />
+          <Property Name="Offset" Type="Double" />
+        </EntityType>
+        <EntityType Name="t_Data_Complexes">
+          <Key>
+            <PropertyRef Name="LoggerId" />
+            <PropertyRef Name="TimeStamp" />
+          </Key>
+          <Property Type="String" Name="LoggerId" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="TimeStamp" Nullable="false" Precision="3" />
+          <Property Type="Double" Name="ForwardFlow" />
+          <Property Type="Double" Name="ReverseFlow" />
+          <Property Type="Double" Name="ForwardIndex" />
+          <Property Type="Double" Name="ReverseIndex" />
+          <Property Type="Double" Name="Pressure1" />
+          <Property Type="Double" Name="Pressure2" />
+          <Property Type="Double" Name="MinForwardFlow" />
+          <Property Type="Double" Name="MaxForwardFlow" />
+          <Property Type="Double" Name="MinReverseFlow" />
+          <Property Type="Double" Name="MaxReverseFlow" />
+          <Property Type="Double" Name="MinPressure1" />
+          <Property Type="Double" Name="MaxPressure1" />
+          <Property Type="Double" Name="MinPressure2" />
+          <Property Type="Double" Name="MaxPressure2" />
+          <NavigationProperty Name="t_Logger_Configurations" Relationship="DBModel.FK_t_Data_Complexes_t_Logger_Configurations" FromRole="t_Data_Complexes" ToRole="t_Logger_Configurations" />
+        </EntityType>
+        <EntityType Name="t_Data_Raw_Indexes">
+          <Key>
+            <PropertyRef Name="SiteId" />
+            <PropertyRef Name="TimeStamp" />
+          </Key>
+          <Property Type="String" Name="SiteId" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="TimeStamp" Nullable="false" Precision="3" />
+          <Property Type="Double" Name="Index" Nullable="false" />
+          <Property Type="String" Name="Description" MaxLength="4000" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="t_Sites" Relationship="DBModel.FK_t_Data_Raw_Indexes_t_Sites" FromRole="t_Data_Raw_Indexes" ToRole="t_Sites" />
+        </EntityType>
+        <EntityType Name="t_DisplayGroups">
+          <Key>
+            <PropertyRef Name="Group" />
+          </Key>
+          <Property Type="String" Name="Group" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="Description" MaxLength="4000" FixedLength="false" Unicode="true" />
+          <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="t_Sites" Relationship="DBModel.FK_t_Sites_t_DisplayGroups1" FromRole="t_DisplayGroups" ToRole="t_Sites" />
+        </EntityType>
+        <EntityType Name="t_Emails">
+          <Key>
+            <PropertyRef Name="Email" />
+          </Key>
+          <Property Type="String" Name="Email" Nullable="false" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Type="String" Name="Password" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Type="String" Name="Role" MaxLength="10" FixedLength="true" Unicode="true" />
+        </EntityType>
+        <EntityType Name="t_Logger_Configurations">
+          <Key>
+            <PropertyRef Name="LoggerId" />
+          </Key>
+          <Property Type="String" Name="LoggerId" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="SiteId" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="Byte" Name="StartHour" />
+          <Property Type="String" Name="TelephoneNumber" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="Byte" Name="Pressure1" />
+          <Property Type="Byte" Name="Pressure2" />
+          <Property Type="Byte" Name="ForwardFlow" />
+          <Property Type="Byte" Name="ChannelOther" />
+          <Property Type="Byte" Name="ReverseFlow" />
+          <Property Type="Boolean" Name="Alarm" />
+          <Property Type="Byte" Name="Interval" />
+          <Property Type="Boolean" Name="Status1" />
+          <Property Type="Boolean" Name="Status2" />
+          <Property Type="Int32" Name="TimeOffset" />
+          <Property Type="Int32" Name="TimeDelayAlarm" />
+          <NavigationProperty Name="t_Channel_Configurations" Relationship="DBModel.FK_t_Channel_Configurations_t_Logger_Configurations" FromRole="t_Logger_Configurations" ToRole="t_Channel_Configurations" />
+          <NavigationProperty Name="t_Data_Complexes" Relationship="DBModel.FK_t_Data_Complexes_t_Logger_Configurations" FromRole="t_Logger_Configurations" ToRole="t_Data_Complexes" />
+          <NavigationProperty Name="t_Sites" Relationship="DBModel.FK_t_Sites_t_Logger_Configurations" FromRole="t_Logger_Configurations" ToRole="t_Sites" />
+        </EntityType>
+        <EntityType Name="t_Logger_Files">
+          <Key>
+            <PropertyRef Name="FileID" />
+          </Key>
+          <Property Type="Int32" Name="FileID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="FileName" Nullable="false" MaxLength="4000" FixedLength="false" Unicode="true" />
+          <Property Type="String" Name="LoggerSerial" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="MIMEType" MaxLength="4000" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="Size" />
+          <Property Type="String" Name="Path" MaxLength="4000" FixedLength="false" Unicode="true" />
+          <Property Type="DateTime" Name="UploadDate" Precision="3" />
+          <NavigationProperty Name="t_Loggers" Relationship="DBModel.FK_t_Logger_Files_t_Loggers" FromRole="t_Logger_Files" ToRole="t_Loggers" />
+        </EntityType>
+        <EntityType Name="t_Logger_Histories">
+          <Key>
+            <PropertyRef Name="HistoryID" />
+          </Key>
+          <Property Type="Int32" Name="HistoryID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="SiteID" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="DateChanged" Nullable="false" Precision="3" />
+          <Property Type="String" Name="OldLoggerSerial" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="NewLoggerSerial" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="Double" Name="Index" />
+          <Property Type="String" Name="Description" MaxLength="4000" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="t_Loggers" Relationship="DBModel.FK_t_Logger_Histories_t_Loggers2" FromRole="t_Logger_Histories" ToRole="t_Loggers" />
+          <NavigationProperty Name="t_Sites" Relationship="DBModel.FK_t_Logger_Histories_t_Sites" FromRole="t_Logger_Histories" ToRole="t_Sites" />
+        </EntityType>
+        <EntityType Name="t_Loggers">
+          <Key>
+            <PropertyRef Name="Serial" />
+          </Key>
+          <Property Type="String" Name="Serial" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="ReceiptDate" Precision="3" />
+          <Property Type="String" Name="Provider" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="Marks" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="Model" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="Status" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="Description" MaxLength="4000" FixedLength="false" Unicode="true" />
+          <Property Type="Boolean" Name="Installed" />
+          <NavigationProperty Name="t_Logger_Files" Relationship="DBModel.FK_t_Logger_Files_t_Loggers" FromRole="t_Loggers" ToRole="t_Logger_Files" />
+          <NavigationProperty Name="t_Logger_Histories" Relationship="DBModel.FK_t_Logger_Histories_t_Loggers2" FromRole="t_Loggers" ToRole="t_Logger_Histories" />
+          <NavigationProperty Name="t_Sites" Relationship="DBModel.FK_t_Sites_t_Loggers" FromRole="t_Loggers" ToRole="t_Sites" />
+        </EntityType>
+        <EntityType Name="t_Meter_Files">
+          <Key>
+            <PropertyRef Name="FileID" />
+          </Key>
+          <Property Type="Int32" Name="FileID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="FileName" Nullable="false" MaxLength="4000" FixedLength="false" Unicode="true" />
+          <Property Type="String" Name="MeterSerial" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="MIMEType" MaxLength="4000" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="Size" />
+          <Property Type="String" Name="Path" MaxLength="4000" FixedLength="false" Unicode="true" />
+          <Property Type="DateTime" Name="UploadDate" Precision="3" />
+          <NavigationProperty Name="t_Meters" Relationship="DBModel.FK_t_Meter_Files_t_Meters" FromRole="t_Meter_Files" ToRole="t_Meters" />
+        </EntityType>
+        <EntityType Name="t_Meter_Histories">
+          <Key>
+            <PropertyRef Name="HistoryID" />
+          </Key>
+          <Property Type="Int32" Name="HistoryID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="SiteID" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="DateChanged" Nullable="false" Precision="3" />
+          <Property Type="String" Name="OldMeterSerial" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="OldAccreditation" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="Double" Name="OldIndex" />
+          <Property Type="String" Name="NewMeterSerial" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="NewAccreditation" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="Double" Name="NewIndex" />
+          <Property Type="String" Name="Description" MaxLength="4000" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="t_Meters" Relationship="DBModel.FK_t_Meter_Histories_t_Meters2" FromRole="t_Meter_Histories" ToRole="t_Meters" />
+        </EntityType>
+        <EntityType Name="t_Meters">
+          <Key>
+            <PropertyRef Name="Serial" />
+          </Key>
+          <Property Type="String" Name="Serial" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="ReceiptDate" Precision="3" />
+          <Property Type="String" Name="Provider" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="Marks" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="Int16" Name="Size" />
+          <Property Type="String" Name="Model" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="Status" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="Description" MaxLength="4000" FixedLength="false" Unicode="true" />
+          <Property Type="Boolean" Name="Installed" />
+          <Property Type="String" Name="AccreditationDocument" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ApprovalDecision" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="ApprovedDate" Precision="3" />
+          <Property Type="Boolean" Name="Approved" />
+          <NavigationProperty Name="t_Accreditations" Relationship="DBModel.FK_t_Accreditations_t_Meters" FromRole="t_Meters" ToRole="t_Accreditations" />
+          <NavigationProperty Name="t_Meter_Files" Relationship="DBModel.FK_t_Meter_Files_t_Meters" FromRole="t_Meters" ToRole="t_Meter_Files" />
+          <NavigationProperty Name="t_Meter_Histories" Relationship="DBModel.FK_t_Meter_Histories_t_Meters2" FromRole="t_Meters" ToRole="t_Meter_Histories" />
+          <NavigationProperty Name="t_Sites" Relationship="DBModel.FK_t_Sites_t_Meters" FromRole="t_Meters" ToRole="t_Sites" />
+        </EntityType>
+        <EntityType Name="t_Roles">
+          <Key>
+            <PropertyRef Name="Role" />
+          </Key>
+          <Property Type="String" Name="Role" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="Description" MaxLength="250" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="t_Users" Relationship="DBModel.FK_t_Users_t_Roles1" FromRole="t_Roles" ToRole="t_Users" />
+        </EntityType>
+        <EntityType Name="t_Site_Availabilities">
+          <Key>
+            <PropertyRef Name="Availability" />
+          </Key>
+          <Property Type="String" Name="Availability" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="Description" MaxLength="4000" FixedLength="false" Unicode="true" />
+          <Property Name="Language" Type="String" MaxLength="10" FixedLength="true" Unicode="true" />
+          <NavigationProperty Name="t_Sites" Relationship="DBModel.FK_t_Sites_t_Site_Availabilities" FromRole="t_Site_Availabilities" ToRole="t_Sites" />
+        </EntityType>
+        <EntityType Name="t_Site_Files">
+          <Key>
+            <PropertyRef Name="FileID" />
+          </Key>
+          <Property Type="Int32" Name="FileID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="FileName" Nullable="false" MaxLength="4000" FixedLength="false" Unicode="true" />
+          <Property Type="String" Name="SiteID" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="MIMEType" MaxLength="4000" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="Size" />
+          <Property Type="String" Name="Path" MaxLength="4000" FixedLength="false" Unicode="true" />
+          <Property Type="DateTime" Name="UploadDate" Precision="3" />
+          <NavigationProperty Name="t_Sites" Relationship="DBModel.FK_t_Site_Files_t_Sites" FromRole="t_Site_Files" ToRole="t_Sites" />
+        </EntityType>
+        <EntityType Name="t_Site_Status">
+          <Key>
+            <PropertyRef Name="Status" />
+          </Key>
+          <Property Type="String" Name="Status" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="Description" MaxLength="4000" FixedLength="false" Unicode="true" />
+          <Property Name="Language" Type="String" MaxLength="10" FixedLength="true" Unicode="true" />
+          <NavigationProperty Name="t_Sites" Relationship="DBModel.FK_t_Sites_t_Site_Status" FromRole="t_Site_Status" ToRole="t_Sites" />
+        </EntityType>
+        <EntityType Name="t_Staffs">
+          <Key>
+            <PropertyRef Name="StaffId" />
+          </Key>
+          <Property Type="String" Name="StaffId" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="FirstName" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Type="String" Name="LastName" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Type="String" Name="Address" MaxLength="4000" FixedLength="false" Unicode="true" />
+          <Property Type="String" Name="TelephoneNumber" MaxLength="50" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="t_Users" Relationship="DBModel.FK_t_Users_t_Staffs" FromRole="t_Staffs" ToRole="t_Users" />
+        </EntityType>
+        <EntityType Name="t_Transmitter_Files">
+          <Key>
+            <PropertyRef Name="FileID" />
+          </Key>
+          <Property Type="Int32" Name="FileID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="FileName" Nullable="false" MaxLength="4000" FixedLength="false" Unicode="true" />
+          <Property Type="String" Name="TransmitterSerial" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="MIMEType" MaxLength="4000" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="Size" />
+          <Property Type="String" Name="Path" MaxLength="4000" FixedLength="false" Unicode="true" />
+          <Property Type="DateTime" Name="UploadDate" Precision="3" />
+          <NavigationProperty Name="t_Transmitters" Relationship="DBModel.FK_t_Transmitter_Files_t_Transmitters" FromRole="t_Transmitter_Files" ToRole="t_Transmitters" />
+        </EntityType>
+        <EntityType Name="t_Transmitter_Histories">
+          <Key>
+            <PropertyRef Name="HistoryID" />
+          </Key>
+          <Property Type="Int32" Name="HistoryID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="SiteID" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="DateChanged" Nullable="false" Precision="3" />
+          <Property Type="String" Name="OldTransmitterSerial" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="OldAccreditation" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="NewTransmitterSerial" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="NewAccreditation" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="Double" Name="Index" />
+          <Property Type="String" Name="Description" MaxLength="4000" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="t_Transmitters" Relationship="DBModel.FK_t_Transmitter_Histories_t_Transmitters" FromRole="t_Transmitter_Histories" ToRole="t_Transmitters" />
+        </EntityType>
+        <EntityType Name="t_Transmitters">
+          <Key>
+            <PropertyRef Name="Serial" />
+          </Key>
+          <Property Type="String" Name="Serial" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="ReceiptDate" Precision="3" />
+          <Property Type="String" Name="Provider" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="Marks" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="Int16" Name="Size" />
+          <Property Type="String" Name="Model" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="Status" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="Description" MaxLength="4000" FixedLength="false" Unicode="true" />
+          <Property Type="Boolean" Name="Installed" />
+          <Property Type="String" Name="AccreditationDocument" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ApprovalDecision" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="ApprovedDate" Precision="3" />
+          <Property Type="Boolean" Name="Approved" />
+          <NavigationProperty Name="t_Accreditations" Relationship="DBModel.FK_t_Accreditations_t_Transmitters" FromRole="t_Transmitters" ToRole="t_Accreditations" />
+          <NavigationProperty Name="t_Transmitter_Files" Relationship="DBModel.FK_t_Transmitter_Files_t_Transmitters" FromRole="t_Transmitters" ToRole="t_Transmitter_Files" />
+          <NavigationProperty Name="t_Transmitter_Histories" Relationship="DBModel.FK_t_Transmitter_Histories_t_Transmitters" FromRole="t_Transmitters" ToRole="t_Transmitter_Histories" />
+          <NavigationProperty Name="t_Sites" Relationship="DBModel.FK_t_Sites_t_Transmitters" FromRole="t_Transmitters" ToRole="t_Sites" />
+        </EntityType>
+        <EntityType Name="t_Units">
+          <Key>
+            <PropertyRef Name="Unit" />
+          </Key>
+          <Property Type="String" Name="Unit" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Type="String" Name="Description" MaxLength="4000" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="t_Channel_Configurations" Relationship="DBModel.FK_t_Channel_Configurations_t_Units" FromRole="t_Units" ToRole="t_Channel_Configurations" />
+        </EntityType>
+        <EntityType Name="t_Users">
+          <Key>
+            <PropertyRef Name="Username" />
+          </Key>
+          <Property Type="String" Name="Username" Nullable="false" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Type="String" Name="Password" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Type="String" Name="Salt" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="StaffId" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ConsumerId" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="Email" Nullable="false" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Type="String" Name="Role" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="Boolean" Name="Active" />
+          <Property Type="DateTime" Name="TimeStamp" Precision="3" />
+          <Property Type="String" Name="Ip" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Type="Int32" Name="LoginTime" />
+          <NavigationProperty Name="t_Consumers" Relationship="DBModel.FK_t_Users_t_Consumers" FromRole="t_Users" ToRole="t_Consumers" />
+          <NavigationProperty Name="t_Roles" Relationship="DBModel.FK_t_Users_t_Roles1" FromRole="t_Users" ToRole="t_Roles" />
+          <NavigationProperty Name="t_Staffs" Relationship="DBModel.FK_t_Users_t_Staffs" FromRole="t_Users" ToRole="t_Staffs" />
+          <Property Name="Language" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <Association Name="FK_t_Accreditations_t_Accreditation_Types">
+          <End Type="DBModel.t_Accreditation_Types" Role="t_Accreditation_Types" Multiplicity="0..1" />
+          <End Type="DBModel.t_Accreditations" Role="t_Accreditations" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_Accreditation_Types">
+              <PropertyRef Name="Type" />
+            </Principal>
+            <Dependent Role="t_Accreditations">
+              <PropertyRef Name="AccreditationType" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_t_Accreditations_t_Meters">
+          <End Type="DBModel.t_Meters" Role="t_Meters" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="DBModel.t_Accreditations" Role="t_Accreditations" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_Meters">
+              <PropertyRef Name="Serial" />
+            </Principal>
+            <Dependent Role="t_Accreditations">
+              <PropertyRef Name="MeterSerial" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_t_Accreditations_t_Transmitters">
+          <End Type="DBModel.t_Transmitters" Role="t_Transmitters" Multiplicity="0..1" />
+          <End Type="DBModel.t_Accreditations" Role="t_Accreditations" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_Transmitters">
+              <PropertyRef Name="Serial" />
+            </Principal>
+            <Dependent Role="t_Accreditations">
+              <PropertyRef Name="TransmitterSerial" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_t_Users_t_Consumers">
+          <End Type="DBModel.t_Consumers" Role="t_Consumers" Multiplicity="0..1" />
+          <End Type="DBModel.t_Users" Role="t_Users" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_Consumers">
+              <PropertyRef Name="ConsumerId" />
+            </Principal>
+            <Dependent Role="t_Users">
+              <PropertyRef Name="ConsumerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_t_Channel_Configurations_t_Logger_Configurations">
+          <End Type="DBModel.t_Logger_Configurations" Role="t_Logger_Configurations" Multiplicity="0..1" />
+          <End Type="DBModel.t_Channel_Configurations" Role="t_Channel_Configurations" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_Logger_Configurations">
+              <PropertyRef Name="LoggerId" />
+            </Principal>
+            <Dependent Role="t_Channel_Configurations">
+              <PropertyRef Name="LoggerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_t_Channel_Configurations_t_Units">
+          <End Type="DBModel.t_Units" Role="t_Units" Multiplicity="0..1" />
+          <End Type="DBModel.t_Channel_Configurations" Role="t_Channel_Configurations" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_Units">
+              <PropertyRef Name="Unit" />
+            </Principal>
+            <Dependent Role="t_Channel_Configurations">
+              <PropertyRef Name="Unit" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_t_Data_Complexes_t_Logger_Configurations">
+          <End Type="DBModel.t_Logger_Configurations" Role="t_Logger_Configurations" Multiplicity="1" />
+          <End Type="DBModel.t_Data_Complexes" Role="t_Data_Complexes" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_Logger_Configurations">
+              <PropertyRef Name="LoggerId" />
+            </Principal>
+            <Dependent Role="t_Data_Complexes">
+              <PropertyRef Name="LoggerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_t_Logger_Files_t_Loggers">
+          <End Type="DBModel.t_Loggers" Role="t_Loggers" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="DBModel.t_Logger_Files" Role="t_Logger_Files" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_Loggers">
+              <PropertyRef Name="Serial" />
+            </Principal>
+            <Dependent Role="t_Logger_Files">
+              <PropertyRef Name="LoggerSerial" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_t_Logger_Histories_t_Loggers2">
+          <End Type="DBModel.t_Loggers" Role="t_Loggers" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="DBModel.t_Logger_Histories" Role="t_Logger_Histories" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_Loggers">
+              <PropertyRef Name="Serial" />
+            </Principal>
+            <Dependent Role="t_Logger_Histories">
+              <PropertyRef Name="NewLoggerSerial" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_t_Meter_Files_t_Meters">
+          <End Type="DBModel.t_Meters" Role="t_Meters" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="DBModel.t_Meter_Files" Role="t_Meter_Files" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_Meters">
+              <PropertyRef Name="Serial" />
+            </Principal>
+            <Dependent Role="t_Meter_Files">
+              <PropertyRef Name="MeterSerial" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_t_Meter_Histories_t_Meters2">
+          <End Type="DBModel.t_Meters" Role="t_Meters" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="DBModel.t_Meter_Histories" Role="t_Meter_Histories" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_Meters">
+              <PropertyRef Name="Serial" />
+            </Principal>
+            <Dependent Role="t_Meter_Histories">
+              <PropertyRef Name="NewMeterSerial" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_t_Users_t_Roles1">
+          <End Type="DBModel.t_Roles" Role="t_Roles" Multiplicity="1" />
+          <End Type="DBModel.t_Users" Role="t_Users" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_Roles">
+              <PropertyRef Name="Role" />
+            </Principal>
+            <Dependent Role="t_Users">
+              <PropertyRef Name="Role" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_t_Users_t_Staffs">
+          <End Type="DBModel.t_Staffs" Role="t_Staffs" Multiplicity="0..1" />
+          <End Type="DBModel.t_Users" Role="t_Users" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_Staffs">
+              <PropertyRef Name="StaffId" />
+            </Principal>
+            <Dependent Role="t_Users">
+              <PropertyRef Name="StaffId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_t_Transmitter_Files_t_Transmitters">
+          <End Type="DBModel.t_Transmitters" Role="t_Transmitters" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="DBModel.t_Transmitter_Files" Role="t_Transmitter_Files" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_Transmitters">
+              <PropertyRef Name="Serial" />
+            </Principal>
+            <Dependent Role="t_Transmitter_Files">
+              <PropertyRef Name="TransmitterSerial" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_t_Transmitter_Histories_t_Transmitters">
+          <End Type="DBModel.t_Transmitters" Role="t_Transmitters" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="DBModel.t_Transmitter_Histories" Role="t_Transmitter_Histories" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_Transmitters">
+              <PropertyRef Name="Serial" />
+            </Principal>
+            <Dependent Role="t_Transmitter_Histories">
+              <PropertyRef Name="NewTransmitterSerial" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="t_GroupChannel">
+          <Key>
+            <PropertyRef Name="GroupChannel" />
+          </Key>
+          <Property Name="GroupChannel" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="Description" Type="String" MaxLength="4000" FixedLength="false" Unicode="true" />
+          <Property Name="Status" Type="Int32" />
+        </EntityType>
+        <EntityType Name="t_chu_ky_dma">
+          <Key>
+            <PropertyRef Name="ma_chu_ky" />
+          </Key>
+          <Property Name="ma_chu_ky" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="startdate" Type="DateTime" Precision="3" />
+          <Property Name="enddate" Type="DateTime" Precision="3" />
+          <Property Name="CodeDma" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="datainput" Type="Double" />
+          <Property Name="data_tieu_thu_hop_phap" Type="Double" />
+          <Property Name="data_that_thoat_nuoc" Type="Double" />
+          <Property Name="data_tieu_thu_hop_phap_co_hd" Type="Double" />
+          <Property Name="data_tieu_thu_hop_phap_khong_hd" Type="Double" />
+          <Property Name="data_that_thoat_tm" Type="Double" />
+          <Property Name="data_that_thoat_co_hoc" Type="Double" />
+          <Property Name="data_tieu_thu_co_dh_co_hd" Type="Double" />
+          <Property Name="data_tieu_thu_khong_dh_co_hd" Type="Double" />
+          <Property Name="data_tieu_thu_co_dh_khong_hd" Type="Double" />
+          <Property Name="data_tieu_thu_khong_dh_khong_hd" Type="Double" />
+          <Property Name="data_tieu_thu_bat_hop_phap" Type="Double" />
+          <Property Name="data_sai_so_dh" Type="Double" />
+          <Property Name="data_nuoc_co_doanh_thu" Type="Double" />
+          <Property Name="data_nuoc_khong_doanh_thu" Type="Double" />
+          <Property Name="data_chieu_dai_ong" Type="Double" />
+          <Property Name="data_ty_so_that_thoat" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="data_ty_so_doanh_thu" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="data_that_thoat_chua_kp" Type="Double" />
+          <Property Name="data_that_thoat_da_kp" Type="Double" />
+          <Property Name="data_ngay_bd_chu_ky" Type="Int32" />
+        </EntityType>
+        <EntityType Name="t_DisplayDma">
+          <Key>
+            <PropertyRef Name="CodeDma" />
+          </Key>
+          <Property Name="CodeDma" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="NameDma" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="v_HourlyData">
+          <Key>
+            <PropertyRef Name="SiteId" />
+            <PropertyRef Name="LoggerId" />
+            <PropertyRef Name="TimeStamp" />
+          </Key>
+          <Property Name="SiteId" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="SiteAliasName" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="Location" Type="String" MaxLength="4000" FixedLength="false" Unicode="true" />
+          <Property Name="LoggerId" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="TimeStamp" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="ForwardFlow" Type="Double" />
+          <Property Name="ReverseFlow" Type="Double" />
+          <Property Name="ForwardIndex" Type="Double" />
+          <Property Name="ReverseIndex" Type="Double" />
+          <Property Name="Pressure1" Type="Double" />
+          <Property Name="Pressure2" Type="Double" />
+          <Property Name="MinForwardFlow" Type="Double" />
+          <Property Name="MaxForwardFlow" Type="Double" />
+          <Property Name="MinReverseFlow" Type="Double" />
+          <Property Name="MaxReverseFlow" Type="Double" />
+          <Property Name="MinPressure1" Type="Double" />
+          <Property Name="MaxPressure1" Type="Double" />
+          <Property Name="MinPressure2" Type="Double" />
+          <Property Name="MaxPressure2" Type="Double" />
+        </EntityType>
+        <EntityType Name="t_Sites">
+          <Key>
+            <PropertyRef Name="SiteId" />
+          </Key>
+          <Property Name="SiteId" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="SiteAliasName" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="Location" Type="String" MaxLength="4000" FixedLength="false" Unicode="true" />
+          <Property Name="Latitude" Type="Double" />
+          <Property Name="Longitude" Type="Double" />
+          <Property Name="DisplayGroup" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Zoom" Type="Byte" />
+          <Property Name="ConsumerId" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="LoggerId" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StartDay" Type="Byte" />
+          <Property Name="Description" Type="String" MaxLength="4000" FixedLength="false" Unicode="true" />
+          <Property Name="MeterSerial" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="TransmitterSerial" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="LoggerSerial" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="MeterDateChanged" Type="DateTime" Precision="3" />
+          <Property Name="TransmitterDateChanged" Type="DateTime" Precision="3" />
+          <Property Name="LoggerDateChanged" Type="DateTime" Precision="3" />
+          <Property Name="Availability" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Status" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Staffs" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="LabelAnchorX" Type="Int32" />
+          <Property Name="LabelAnchorY" Type="Int32" />
+          <Property Name="LabelLat" Type="Double" />
+          <Property Name="LabelLng" Type="Double" />
+          <Property Name="PipeSize" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="SetDelayTime" Type="Int32" />
+          <Property Name="SetDiffValue" Type="Double" />
+          <Property Name="Baseline" Type="Double" />
+          <Property Name="DisplayOnGraph" Type="Boolean" />
+          <Property Name="DMA_In" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="DMA_Out" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="CodeDma" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="t_Consumers" Relationship="DBModel.FK_t_Sites_t_Consumers" FromRole="t_Sites" ToRole="t_Consumers" />
+          <NavigationProperty Name="t_Data_Raw_Indexes" Relationship="DBModel.FK_t_Data_Raw_Indexes_t_Sites" FromRole="t_Sites" ToRole="t_Data_Raw_Indexes" />
+          <NavigationProperty Name="t_DisplayGroups" Relationship="DBModel.FK_t_Sites_t_DisplayGroups1" FromRole="t_Sites" ToRole="t_DisplayGroups" />
+          <NavigationProperty Name="t_Logger_Configurations" Relationship="DBModel.FK_t_Sites_t_Logger_Configurations" FromRole="t_Sites" ToRole="t_Logger_Configurations" />
+          <NavigationProperty Name="t_Logger_Histories" Relationship="DBModel.FK_t_Logger_Histories_t_Sites" FromRole="t_Sites" ToRole="t_Logger_Histories" />
+          <NavigationProperty Name="t_Loggers" Relationship="DBModel.FK_t_Sites_t_Loggers" FromRole="t_Sites" ToRole="t_Loggers" />
+          <NavigationProperty Name="t_Meters" Relationship="DBModel.FK_t_Sites_t_Meters" FromRole="t_Sites" ToRole="t_Meters" />
+          <NavigationProperty Name="t_Site_Availabilities" Relationship="DBModel.FK_t_Sites_t_Site_Availabilities" FromRole="t_Sites" ToRole="t_Site_Availabilities" />
+          <NavigationProperty Name="t_Site_Files" Relationship="DBModel.FK_t_Site_Files_t_Sites" FromRole="t_Sites" ToRole="t_Site_Files" />
+          <NavigationProperty Name="t_Site_Status" Relationship="DBModel.FK_t_Sites_t_Site_Status" FromRole="t_Sites" ToRole="t_Site_Status" />
+          <NavigationProperty Name="t_Transmitters" Relationship="DBModel.FK_t_Sites_t_Transmitters" FromRole="t_Sites" ToRole="t_Transmitters" />
+        </EntityType>
+        <EntityType Name="vw_SiteChannels">
+          <Key>
+            <PropertyRef Name="ChannelId" />
+            <PropertyRef Name="ConsumerId" />
+            <PropertyRef Name="LoggerId" />
+            <PropertyRef Name="SiteId" />
+          </Key>
+          <Property Name="ChannelId" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="ChannelName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Unit" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="TimeStamp" Type="DateTime" Precision="3" />
+          <Property Name="LastValue" Type="Double" />
+          <Property Name="Location" Type="String" MaxLength="4000" FixedLength="false" Unicode="true" />
+          <Property Name="Staffs" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="ConsumerId" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="LoggerId" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="SiteId" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IndexTimeStamp" Type="DateTime" Precision="3" />
+          <Property Name="LastIndex" Type="Double" />
+          <Property Name="SiteAliasName" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="Latitude" Type="Double" />
+          <Property Name="Longitude" Type="Double" />
+        </EntityType>
+        <Association Name="FK_t_Sites_t_Consumers">
+          <End Type="DBModel.t_Consumers" Role="t_Consumers" Multiplicity="1" />
+          <End Type="DBModel.t_Sites" Role="t_Sites" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_Consumers">
+              <PropertyRef Name="ConsumerId" />
+            </Principal>
+            <Dependent Role="t_Sites">
+              <PropertyRef Name="ConsumerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_t_Data_Raw_Indexes_t_Sites">
+          <End Type="DBModel.t_Sites" Role="t_Sites" Multiplicity="1" />
+          <End Type="DBModel.t_Data_Raw_Indexes" Role="t_Data_Raw_Indexes" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_Sites">
+              <PropertyRef Name="SiteId" />
+            </Principal>
+            <Dependent Role="t_Data_Raw_Indexes">
+              <PropertyRef Name="SiteId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_t_Sites_t_DisplayGroups1">
+          <End Type="DBModel.t_DisplayGroups" Role="t_DisplayGroups" Multiplicity="0..1" />
+          <End Type="DBModel.t_Sites" Role="t_Sites" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_DisplayGroups">
+              <PropertyRef Name="Group" />
+            </Principal>
+            <Dependent Role="t_Sites">
+              <PropertyRef Name="DisplayGroup" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_t_Sites_t_Logger_Configurations">
+          <End Type="DBModel.t_Logger_Configurations" Role="t_Logger_Configurations" Multiplicity="0..1" />
+          <End Type="DBModel.t_Sites" Role="t_Sites" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_Logger_Configurations">
+              <PropertyRef Name="LoggerId" />
+            </Principal>
+            <Dependent Role="t_Sites">
+              <PropertyRef Name="LoggerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_t_Logger_Histories_t_Sites">
+          <End Type="DBModel.t_Sites" Role="t_Sites" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="DBModel.t_Logger_Histories" Role="t_Logger_Histories" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_Sites">
+              <PropertyRef Name="SiteId" />
+            </Principal>
+            <Dependent Role="t_Logger_Histories">
+              <PropertyRef Name="SiteID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_t_Sites_t_Loggers">
+          <End Type="DBModel.t_Loggers" Role="t_Loggers" Multiplicity="0..1" />
+          <End Type="DBModel.t_Sites" Role="t_Sites" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_Loggers">
+              <PropertyRef Name="Serial" />
+            </Principal>
+            <Dependent Role="t_Sites">
+              <PropertyRef Name="LoggerSerial" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_t_Sites_t_Meters">
+          <End Type="DBModel.t_Meters" Role="t_Meters" Multiplicity="0..1" />
+          <End Type="DBModel.t_Sites" Role="t_Sites" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_Meters">
+              <PropertyRef Name="Serial" />
+            </Principal>
+            <Dependent Role="t_Sites">
+              <PropertyRef Name="MeterSerial" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_t_Sites_t_Site_Availabilities">
+          <End Type="DBModel.t_Site_Availabilities" Role="t_Site_Availabilities" Multiplicity="0..1" />
+          <End Type="DBModel.t_Sites" Role="t_Sites" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_Site_Availabilities">
+              <PropertyRef Name="Availability" />
+            </Principal>
+            <Dependent Role="t_Sites">
+              <PropertyRef Name="Availability" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_t_Site_Files_t_Sites">
+          <End Type="DBModel.t_Sites" Role="t_Sites" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="DBModel.t_Site_Files" Role="t_Site_Files" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_Sites">
+              <PropertyRef Name="SiteId" />
+            </Principal>
+            <Dependent Role="t_Site_Files">
+              <PropertyRef Name="SiteID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_t_Sites_t_Site_Status">
+          <End Type="DBModel.t_Site_Status" Role="t_Site_Status" Multiplicity="0..1" />
+          <End Type="DBModel.t_Sites" Role="t_Sites" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_Site_Status">
+              <PropertyRef Name="Status" />
+            </Principal>
+            <Dependent Role="t_Sites">
+              <PropertyRef Name="Status" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_t_Sites_t_Transmitters">
+          <End Type="DBModel.t_Transmitters" Role="t_Transmitters" Multiplicity="0..1" />
+          <End Type="DBModel.t_Sites" Role="t_Sites" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="t_Transmitters">
+              <PropertyRef Name="Serial" />
+            </Principal>
+            <Dependent Role="t_Sites">
+              <PropertyRef Name="TransmitterSerial" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="t_Device_Status">
+          <Key>
+            <PropertyRef Name="Status" />
+            <PropertyRef Name="Language" />
+          </Key>
+          <Property Name="Status" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Description" Type="String" MaxLength="4000" FixedLength="false" Unicode="true" />
+          <Property Name="Language" Type="String" Nullable="false" MaxLength="10" FixedLength="true" Unicode="true" />
+        </EntityType>
+        <EntityType Name="t_TakeSampleHistory">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="SiteID" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="TimeStamp" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="Status" Type="Boolean" Nullable="false" />
+          <Property Name="UserTake" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Type" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Description" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="IsNotified" Type="Boolean" Nullable="false" />
+        </EntityType>
+        </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+    <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2008/09/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="DBModelStoreContainer" CdmEntityContainer="DBEntities">
+          <EntitySetMapping Name="t_Accreditation_Types">
+            <EntityTypeMapping TypeName="DBModel.t_Accreditation_Types">
+              <MappingFragment StoreEntitySet="t_Accreditation_Types">
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Type" ColumnName="Type" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="t_Accreditations">
+            <EntityTypeMapping TypeName="DBModel.t_Accreditations">
+              <MappingFragment StoreEntitySet="t_Accreditations">
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="ExpiryDate" ColumnName="ExpiryDate" />
+                <ScalarProperty Name="AccreditationDate" ColumnName="AccreditationDate" />
+                <ScalarProperty Name="AccreditationType" ColumnName="AccreditationType" />
+                <ScalarProperty Name="TransmitterSerial" ColumnName="TransmitterSerial" />
+                <ScalarProperty Name="MeterSerial" ColumnName="MeterSerial" />
+                <ScalarProperty Name="AccreditationDocument" ColumnName="AccreditationDocument" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="t_Consumers">
+            <EntityTypeMapping TypeName="DBModel.t_Consumers">
+              <MappingFragment StoreEntitySet="t_Consumers">
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Zoom" ColumnName="Zoom" />
+                <ScalarProperty Name="ConsumerId" ColumnName="ConsumerId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="t_Channel_Configurations">
+            <EntityTypeMapping TypeName="DBModel.t_Channel_Configurations">
+              <MappingFragment StoreEntitySet="t_Channel_Configurations">
+                <ScalarProperty Name="Offset" ColumnName="Offset" />
+                <ScalarProperty Name="StatusViewAlarm" ColumnName="StatusViewAlarm" />
+                <ScalarProperty Name="Baseline" ColumnName="Baseline" />
+                <ScalarProperty Name="DisplayOnGraph" ColumnName="DisplayOnGraph" />
+                <ScalarProperty Name="GroupChannel" ColumnName="GroupChannel" />
+                <ScalarProperty Name="basemax" ColumnName="basemax" />
+                <ScalarProperty Name="basemin" ColumnName="basemin" />
+                <ScalarProperty Name="DisplayOnLabel" ColumnName="DisplayOnLabel" />
+                <ScalarProperty Name="LastIndex" ColumnName="LastIndex" />
+                <ScalarProperty Name="IndexTimeStamp" ColumnName="IndexTimeStamp" />
+                <ScalarProperty Name="LastValue" ColumnName="LastValue" />
+                <ScalarProperty Name="TimeStamp" ColumnName="TimeStamp" />
+                <ScalarProperty Name="ReverseFlow" ColumnName="ReverseFlow" />
+                <ScalarProperty Name="ChannelOther" ColumnName="ChannelOther" />
+                <ScalarProperty Name="ForwardFlow" ColumnName="ForwardFlow" />
+                <ScalarProperty Name="Pressure2" ColumnName="Pressure2" />
+                <ScalarProperty Name="Pressure1" ColumnName="Pressure1" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Unit" ColumnName="Unit" />
+                <ScalarProperty Name="ChannelName" ColumnName="ChannelName" />
+                <ScalarProperty Name="LoggerId" ColumnName="LoggerId" />
+                <ScalarProperty Name="ChannelId" ColumnName="ChannelId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="t_Data_Complexes">
+            <EntityTypeMapping TypeName="DBModel.t_Data_Complexes">
+              <MappingFragment StoreEntitySet="t_Data_Complexes">
+                <ScalarProperty Name="MaxPressure2" ColumnName="MaxPressure2" />
+                <ScalarProperty Name="MinPressure2" ColumnName="MinPressure2" />
+                <ScalarProperty Name="MaxPressure1" ColumnName="MaxPressure1" />
+                <ScalarProperty Name="MinPressure1" ColumnName="MinPressure1" />
+                <ScalarProperty Name="MaxReverseFlow" ColumnName="MaxReverseFlow" />
+                <ScalarProperty Name="MinReverseFlow" ColumnName="MinReverseFlow" />
+                <ScalarProperty Name="MaxForwardFlow" ColumnName="MaxForwardFlow" />
+                <ScalarProperty Name="MinForwardFlow" ColumnName="MinForwardFlow" />
+                <ScalarProperty Name="Pressure2" ColumnName="Pressure2" />
+                <ScalarProperty Name="Pressure1" ColumnName="Pressure1" />
+                <ScalarProperty Name="ReverseIndex" ColumnName="ReverseIndex" />
+                <ScalarProperty Name="ForwardIndex" ColumnName="ForwardIndex" />
+                <ScalarProperty Name="ReverseFlow" ColumnName="ReverseFlow" />
+                <ScalarProperty Name="ForwardFlow" ColumnName="ForwardFlow" />
+                <ScalarProperty Name="TimeStamp" ColumnName="TimeStamp" />
+                <ScalarProperty Name="LoggerId" ColumnName="LoggerId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="t_Data_Raw_Indexes">
+            <EntityTypeMapping TypeName="DBModel.t_Data_Raw_Indexes">
+              <MappingFragment StoreEntitySet="t_Data_Raw_Indexes">
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Index" ColumnName="Index" />
+                <ScalarProperty Name="TimeStamp" ColumnName="TimeStamp" />
+                <ScalarProperty Name="SiteId" ColumnName="SiteId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="t_DisplayGroups">
+            <EntityTypeMapping TypeName="DBModel.t_DisplayGroups">
+              <MappingFragment StoreEntitySet="t_DisplayGroups">
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Group" ColumnName="Group" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="t_Emails">
+            <EntityTypeMapping TypeName="DBModel.t_Emails">
+              <MappingFragment StoreEntitySet="t_Emails">
+                <ScalarProperty Name="Role" ColumnName="Role" />
+                <ScalarProperty Name="Password" ColumnName="Password" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="t_Logger_Configurations">
+            <EntityTypeMapping TypeName="DBModel.t_Logger_Configurations">
+              <MappingFragment StoreEntitySet="t_Logger_Configurations">
+                <ScalarProperty Name="TimeDelayAlarm" ColumnName="TimeDelayAlarm" />
+                <ScalarProperty Name="TimeOffset" ColumnName="TimeOffset" />
+                <ScalarProperty Name="Status2" ColumnName="Status2" />
+                <ScalarProperty Name="Status1" ColumnName="Status1" />
+                <ScalarProperty Name="Interval" ColumnName="Interval" />
+                <ScalarProperty Name="Alarm" ColumnName="Alarm" />
+                <ScalarProperty Name="ReverseFlow" ColumnName="ReverseFlow" />
+                <ScalarProperty Name="ChannelOther" ColumnName="ChannelOther" />
+                <ScalarProperty Name="ForwardFlow" ColumnName="ForwardFlow" />
+                <ScalarProperty Name="Pressure2" ColumnName="Pressure2" />
+                <ScalarProperty Name="Pressure1" ColumnName="Pressure1" />
+                <ScalarProperty Name="TelephoneNumber" ColumnName="TelephoneNumber" />
+                <ScalarProperty Name="StartHour" ColumnName="StartHour" />
+                <ScalarProperty Name="SiteId" ColumnName="SiteId" />
+                <ScalarProperty Name="LoggerId" ColumnName="LoggerId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="t_Logger_Files">
+            <EntityTypeMapping TypeName="DBModel.t_Logger_Files">
+              <MappingFragment StoreEntitySet="t_Logger_Files">
+                <ScalarProperty Name="UploadDate" ColumnName="UploadDate" />
+                <ScalarProperty Name="Path" ColumnName="Path" />
+                <ScalarProperty Name="Size" ColumnName="Size" />
+                <ScalarProperty Name="MIMEType" ColumnName="MIMEType" />
+                <ScalarProperty Name="LoggerSerial" ColumnName="LoggerSerial" />
+                <ScalarProperty Name="FileName" ColumnName="FileName" />
+                <ScalarProperty Name="FileID" ColumnName="FileID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="t_Logger_Histories">
+            <EntityTypeMapping TypeName="DBModel.t_Logger_Histories">
+              <MappingFragment StoreEntitySet="t_Logger_Histories">
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Index" ColumnName="Index" />
+                <ScalarProperty Name="NewLoggerSerial" ColumnName="NewLoggerSerial" />
+                <ScalarProperty Name="OldLoggerSerial" ColumnName="OldLoggerSerial" />
+                <ScalarProperty Name="DateChanged" ColumnName="DateChanged" />
+                <ScalarProperty Name="SiteID" ColumnName="SiteID" />
+                <ScalarProperty Name="HistoryID" ColumnName="HistoryID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="t_Loggers">
+            <EntityTypeMapping TypeName="DBModel.t_Loggers">
+              <MappingFragment StoreEntitySet="t_Loggers">
+                <ScalarProperty Name="Installed" ColumnName="Installed" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="Model" ColumnName="Model" />
+                <ScalarProperty Name="Marks" ColumnName="Marks" />
+                <ScalarProperty Name="Provider" ColumnName="Provider" />
+                <ScalarProperty Name="ReceiptDate" ColumnName="ReceiptDate" />
+                <ScalarProperty Name="Serial" ColumnName="Serial" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="t_Meter_Files">
+            <EntityTypeMapping TypeName="DBModel.t_Meter_Files">
+              <MappingFragment StoreEntitySet="t_Meter_Files">
+                <ScalarProperty Name="UploadDate" ColumnName="UploadDate" />
+                <ScalarProperty Name="Path" ColumnName="Path" />
+                <ScalarProperty Name="Size" ColumnName="Size" />
+                <ScalarProperty Name="MIMEType" ColumnName="MIMEType" />
+                <ScalarProperty Name="MeterSerial" ColumnName="MeterSerial" />
+                <ScalarProperty Name="FileName" ColumnName="FileName" />
+                <ScalarProperty Name="FileID" ColumnName="FileID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="t_Meter_Histories">
+            <EntityTypeMapping TypeName="DBModel.t_Meter_Histories">
+              <MappingFragment StoreEntitySet="t_Meter_Histories">
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="NewIndex" ColumnName="NewIndex" />
+                <ScalarProperty Name="NewAccreditation" ColumnName="NewAccreditation" />
+                <ScalarProperty Name="NewMeterSerial" ColumnName="NewMeterSerial" />
+                <ScalarProperty Name="OldIndex" ColumnName="OldIndex" />
+                <ScalarProperty Name="OldAccreditation" ColumnName="OldAccreditation" />
+                <ScalarProperty Name="OldMeterSerial" ColumnName="OldMeterSerial" />
+                <ScalarProperty Name="DateChanged" ColumnName="DateChanged" />
+                <ScalarProperty Name="SiteID" ColumnName="SiteID" />
+                <ScalarProperty Name="HistoryID" ColumnName="HistoryID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="t_Meters">
+            <EntityTypeMapping TypeName="DBModel.t_Meters">
+              <MappingFragment StoreEntitySet="t_Meters">
+                <ScalarProperty Name="Approved" ColumnName="Approved" />
+                <ScalarProperty Name="ApprovedDate" ColumnName="ApprovedDate" />
+                <ScalarProperty Name="ApprovalDecision" ColumnName="ApprovalDecision" />
+                <ScalarProperty Name="AccreditationDocument" ColumnName="AccreditationDocument" />
+                <ScalarProperty Name="Installed" ColumnName="Installed" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="Model" ColumnName="Model" />
+                <ScalarProperty Name="Size" ColumnName="Size" />
+                <ScalarProperty Name="Marks" ColumnName="Marks" />
+                <ScalarProperty Name="Provider" ColumnName="Provider" />
+                <ScalarProperty Name="ReceiptDate" ColumnName="ReceiptDate" />
+                <ScalarProperty Name="Serial" ColumnName="Serial" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="t_Roles">
+            <EntityTypeMapping TypeName="DBModel.t_Roles">
+              <MappingFragment StoreEntitySet="t_Roles">
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Role" ColumnName="Role" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="t_Site_Availabilities">
+            <EntityTypeMapping TypeName="DBModel.t_Site_Availabilities">
+              <MappingFragment StoreEntitySet="t_Site_Availabilities">
+                <ScalarProperty Name="Language" ColumnName="Language" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Availability" ColumnName="Availability" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="t_Site_Files">
+            <EntityTypeMapping TypeName="DBModel.t_Site_Files">
+              <MappingFragment StoreEntitySet="t_Site_Files">
+                <ScalarProperty Name="UploadDate" ColumnName="UploadDate" />
+                <ScalarProperty Name="Path" ColumnName="Path" />
+                <ScalarProperty Name="Size" ColumnName="Size" />
+                <ScalarProperty Name="MIMEType" ColumnName="MIMEType" />
+                <ScalarProperty Name="SiteID" ColumnName="SiteID" />
+                <ScalarProperty Name="FileName" ColumnName="FileName" />
+                <ScalarProperty Name="FileID" ColumnName="FileID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="t_Site_Status">
+            <EntityTypeMapping TypeName="DBModel.t_Site_Status">
+              <MappingFragment StoreEntitySet="t_Site_Status">
+                <ScalarProperty Name="Language" ColumnName="Language" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="t_Staffs">
+            <EntityTypeMapping TypeName="DBModel.t_Staffs">
+              <MappingFragment StoreEntitySet="t_Staffs">
+                <ScalarProperty Name="TelephoneNumber" ColumnName="TelephoneNumber" />
+                <ScalarProperty Name="Address" ColumnName="Address" />
+                <ScalarProperty Name="LastName" ColumnName="LastName" />
+                <ScalarProperty Name="FirstName" ColumnName="FirstName" />
+                <ScalarProperty Name="StaffId" ColumnName="StaffId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="t_Transmitter_Files">
+            <EntityTypeMapping TypeName="DBModel.t_Transmitter_Files">
+              <MappingFragment StoreEntitySet="t_Transmitter_Files">
+                <ScalarProperty Name="UploadDate" ColumnName="UploadDate" />
+                <ScalarProperty Name="Path" ColumnName="Path" />
+                <ScalarProperty Name="Size" ColumnName="Size" />
+                <ScalarProperty Name="MIMEType" ColumnName="MIMEType" />
+                <ScalarProperty Name="TransmitterSerial" ColumnName="TransmitterSerial" />
+                <ScalarProperty Name="FileName" ColumnName="FileName" />
+                <ScalarProperty Name="FileID" ColumnName="FileID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="t_Transmitter_Histories">
+            <EntityTypeMapping TypeName="DBModel.t_Transmitter_Histories">
+              <MappingFragment StoreEntitySet="t_Transmitter_Histories">
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Index" ColumnName="Index" />
+                <ScalarProperty Name="NewAccreditation" ColumnName="NewAccreditation" />
+                <ScalarProperty Name="NewTransmitterSerial" ColumnName="NewTransmitterSerial" />
+                <ScalarProperty Name="OldAccreditation" ColumnName="OldAccreditation" />
+                <ScalarProperty Name="OldTransmitterSerial" ColumnName="OldTransmitterSerial" />
+                <ScalarProperty Name="DateChanged" ColumnName="DateChanged" />
+                <ScalarProperty Name="SiteID" ColumnName="SiteID" />
+                <ScalarProperty Name="HistoryID" ColumnName="HistoryID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="t_Transmitters">
+            <EntityTypeMapping TypeName="DBModel.t_Transmitters">
+              <MappingFragment StoreEntitySet="t_Transmitters">
+                <ScalarProperty Name="Approved" ColumnName="Approved" />
+                <ScalarProperty Name="ApprovedDate" ColumnName="ApprovedDate" />
+                <ScalarProperty Name="ApprovalDecision" ColumnName="ApprovalDecision" />
+                <ScalarProperty Name="AccreditationDocument" ColumnName="AccreditationDocument" />
+                <ScalarProperty Name="Installed" ColumnName="Installed" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="Model" ColumnName="Model" />
+                <ScalarProperty Name="Size" ColumnName="Size" />
+                <ScalarProperty Name="Marks" ColumnName="Marks" />
+                <ScalarProperty Name="Provider" ColumnName="Provider" />
+                <ScalarProperty Name="ReceiptDate" ColumnName="ReceiptDate" />
+                <ScalarProperty Name="Serial" ColumnName="Serial" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="t_Units">
+            <EntityTypeMapping TypeName="DBModel.t_Units">
+              <MappingFragment StoreEntitySet="t_Units">
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Unit" ColumnName="Unit" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="t_Users">
+            <EntityTypeMapping TypeName="DBModel.t_Users">
+              <MappingFragment StoreEntitySet="t_Users">
+                <ScalarProperty Name="Language" ColumnName="Language" />
+                <ScalarProperty Name="LoginTime" ColumnName="LoginTime" />
+                <ScalarProperty Name="Ip" ColumnName="Ip" />
+                <ScalarProperty Name="TimeStamp" ColumnName="TimeStamp" />
+                <ScalarProperty Name="Active" ColumnName="Active" />
+                <ScalarProperty Name="Role" ColumnName="Role" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="ConsumerId" ColumnName="ConsumerId" />
+                <ScalarProperty Name="StaffId" ColumnName="StaffId" />
+                <ScalarProperty Name="Salt" ColumnName="Salt" />
+                <ScalarProperty Name="Password" ColumnName="Password" />
+                <ScalarProperty Name="Username" ColumnName="Username" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="p_Create_Data_Table" FunctionName="DBModel.Store.p_Create_Data_Table" />
+          <FunctionImportMapping FunctionImportName="p_ComplexData_Select_Faster" FunctionName="DBModel.Store.p_ComplexData_Select_Faster" />
+          <FunctionImportMapping FunctionImportName="p_ComplexData_Select_For_Consumer" FunctionName="DBModel.Store.p_ComplexData_Select_For_Consumer" />
+          <FunctionImportMapping FunctionImportName="p_ComplexData_Select_For_Staff" FunctionName="DBModel.Store.p_ComplexData_Select_For_Staff" />
+          <FunctionImportMapping FunctionImportName="p_Data_Logger_Get" FunctionName="DBModel.Store.p_Data_Logger_Get" />
+          <FunctionImportMapping FunctionImportName="p_Drop_Data_Table" FunctionName="DBModel.Store.p_Drop_Data_Table" />
+          <FunctionImportMapping FunctionImportName="p_HourlyData_Select" FunctionName="DBModel.Store.p_HourlyData_Select" />
+          <FunctionImportMapping FunctionImportName="p_Index_Logger_Get" FunctionName="DBModel.Store.p_Index_Logger_Get" />
+          <FunctionImportMapping FunctionImportName="ProductsAccessXMLInsertDataComplex" FunctionName="DBModel.Store.ProductsAccessXMLInsertDataComplex" />
+          <EntitySetMapping Name="t_GroupChannel">
+            <EntityTypeMapping TypeName="DBModel.t_GroupChannel">
+              <MappingFragment StoreEntitySet="t_GroupChannel">
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="GroupChannel" ColumnName="GroupChannel" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="t_chu_ky_dma">
+            <EntityTypeMapping TypeName="DBModel.t_chu_ky_dma">
+              <MappingFragment StoreEntitySet="t_chu_ky_dma">
+                <ScalarProperty Name="data_ngay_bd_chu_ky" ColumnName="data_ngay_bd_chu_ky" />
+                <ScalarProperty Name="data_that_thoat_da_kp" ColumnName="data_that_thoat_da_kp" />
+                <ScalarProperty Name="data_that_thoat_chua_kp" ColumnName="data_that_thoat_chua_kp" />
+                <ScalarProperty Name="data_ty_so_doanh_thu" ColumnName="data_ty_so_doanh_thu" />
+                <ScalarProperty Name="data_ty_so_that_thoat" ColumnName="data_ty_so_that_thoat" />
+                <ScalarProperty Name="data_chieu_dai_ong" ColumnName="data_chieu_dai_ong" />
+                <ScalarProperty Name="data_nuoc_khong_doanh_thu" ColumnName="data_nuoc_khong_doanh_thu" />
+                <ScalarProperty Name="data_nuoc_co_doanh_thu" ColumnName="data_nuoc_co_doanh_thu" />
+                <ScalarProperty Name="data_sai_so_dh" ColumnName="data_sai_so_dh" />
+                <ScalarProperty Name="data_tieu_thu_bat_hop_phap" ColumnName="data_tieu_thu_bat_hop_phap" />
+                <ScalarProperty Name="data_tieu_thu_khong_dh_khong_hd" ColumnName="data_tieu_thu_khong_dh_khong_hd" />
+                <ScalarProperty Name="data_tieu_thu_co_dh_khong_hd" ColumnName="data_tieu_thu_co_dh_khong_hd" />
+                <ScalarProperty Name="data_tieu_thu_khong_dh_co_hd" ColumnName="data_tieu_thu_khong_dh_co_hd" />
+                <ScalarProperty Name="data_tieu_thu_co_dh_co_hd" ColumnName="data_tieu_thu_co_dh_co_hd" />
+                <ScalarProperty Name="data_that_thoat_co_hoc" ColumnName="data_that_thoat_co_hoc" />
+                <ScalarProperty Name="data_that_thoat_tm" ColumnName="data_that_thoat_tm" />
+                <ScalarProperty Name="data_tieu_thu_hop_phap_khong_hd" ColumnName="data_tieu_thu_hop_phap_khong_hd" />
+                <ScalarProperty Name="data_tieu_thu_hop_phap_co_hd" ColumnName="data_tieu_thu_hop_phap_co_hd" />
+                <ScalarProperty Name="data_that_thoat_nuoc" ColumnName="data_that_thoat_nuoc" />
+                <ScalarProperty Name="data_tieu_thu_hop_phap" ColumnName="data_tieu_thu_hop_phap" />
+                <ScalarProperty Name="datainput" ColumnName="datainput" />
+                <ScalarProperty Name="CodeDma" ColumnName="CodeDma" />
+                <ScalarProperty Name="enddate" ColumnName="enddate" />
+                <ScalarProperty Name="startdate" ColumnName="startdate" />
+                <ScalarProperty Name="ma_chu_ky" ColumnName="ma_chu_ky" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="t_DisplayDma">
+            <EntityTypeMapping TypeName="DBModel.t_DisplayDma">
+              <MappingFragment StoreEntitySet="t_DisplayDma">
+                <ScalarProperty Name="NameDma" ColumnName="NameDma" />
+                <ScalarProperty Name="CodeDma" ColumnName="CodeDma" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="v_HourlyData">
+            <EntityTypeMapping TypeName="DBModel.v_HourlyData">
+              <MappingFragment StoreEntitySet="v_HourlyData">
+                <ScalarProperty Name="MaxPressure2" ColumnName="MaxPressure2" />
+                <ScalarProperty Name="MinPressure2" ColumnName="MinPressure2" />
+                <ScalarProperty Name="MaxPressure1" ColumnName="MaxPressure1" />
+                <ScalarProperty Name="MinPressure1" ColumnName="MinPressure1" />
+                <ScalarProperty Name="MaxReverseFlow" ColumnName="MaxReverseFlow" />
+                <ScalarProperty Name="MinReverseFlow" ColumnName="MinReverseFlow" />
+                <ScalarProperty Name="MaxForwardFlow" ColumnName="MaxForwardFlow" />
+                <ScalarProperty Name="MinForwardFlow" ColumnName="MinForwardFlow" />
+                <ScalarProperty Name="Pressure2" ColumnName="Pressure2" />
+                <ScalarProperty Name="Pressure1" ColumnName="Pressure1" />
+                <ScalarProperty Name="ReverseIndex" ColumnName="ReverseIndex" />
+                <ScalarProperty Name="ForwardIndex" ColumnName="ForwardIndex" />
+                <ScalarProperty Name="ReverseFlow" ColumnName="ReverseFlow" />
+                <ScalarProperty Name="ForwardFlow" ColumnName="ForwardFlow" />
+                <ScalarProperty Name="TimeStamp" ColumnName="TimeStamp" />
+                <ScalarProperty Name="LoggerId" ColumnName="LoggerId" />
+                <ScalarProperty Name="Location" ColumnName="Location" />
+                <ScalarProperty Name="SiteAliasName" ColumnName="SiteAliasName" />
+                <ScalarProperty Name="SiteId" ColumnName="SiteId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="t_Sites">
+            <EntityTypeMapping TypeName="DBModel.t_Sites">
+              <MappingFragment StoreEntitySet="t_Sites">
+                <ScalarProperty Name="CodeDma" ColumnName="CodeDma" />
+                <ScalarProperty Name="DMA_Out" ColumnName="DMA_Out" />
+                <ScalarProperty Name="DMA_In" ColumnName="DMA_In" />
+                <ScalarProperty Name="DisplayOnGraph" ColumnName="DisplayOnGraph" />
+                <ScalarProperty Name="Baseline" ColumnName="Baseline" />
+                <ScalarProperty Name="SetDiffValue" ColumnName="SetDiffValue" />
+                <ScalarProperty Name="SetDelayTime" ColumnName="SetDelayTime" />
+                <ScalarProperty Name="PipeSize" ColumnName="PipeSize" />
+                <ScalarProperty Name="LabelLng" ColumnName="LabelLng" />
+                <ScalarProperty Name="LabelLat" ColumnName="LabelLat" />
+                <ScalarProperty Name="LabelAnchorY" ColumnName="LabelAnchorY" />
+                <ScalarProperty Name="LabelAnchorX" ColumnName="LabelAnchorX" />
+                <ScalarProperty Name="Staffs" ColumnName="Staffs" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="Availability" ColumnName="Availability" />
+                <ScalarProperty Name="LoggerDateChanged" ColumnName="LoggerDateChanged" />
+                <ScalarProperty Name="TransmitterDateChanged" ColumnName="TransmitterDateChanged" />
+                <ScalarProperty Name="MeterDateChanged" ColumnName="MeterDateChanged" />
+                <ScalarProperty Name="LoggerSerial" ColumnName="LoggerSerial" />
+                <ScalarProperty Name="TransmitterSerial" ColumnName="TransmitterSerial" />
+                <ScalarProperty Name="MeterSerial" ColumnName="MeterSerial" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="StartDay" ColumnName="StartDay" />
+                <ScalarProperty Name="LoggerId" ColumnName="LoggerId" />
+                <ScalarProperty Name="ConsumerId" ColumnName="ConsumerId" />
+                <ScalarProperty Name="Zoom" ColumnName="Zoom" />
+                <ScalarProperty Name="DisplayGroup" ColumnName="DisplayGroup" />
+                <ScalarProperty Name="Longitude" ColumnName="Longitude" />
+                <ScalarProperty Name="Latitude" ColumnName="Latitude" />
+                <ScalarProperty Name="Location" ColumnName="Location" />
+                <ScalarProperty Name="SiteAliasName" ColumnName="SiteAliasName" />
+                <ScalarProperty Name="SiteId" ColumnName="SiteId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="vw_SiteChannels">
+            <EntityTypeMapping TypeName="DBModel.vw_SiteChannels">
+              <MappingFragment StoreEntitySet="vw_SiteChannels">
+                <ScalarProperty Name="Longitude" ColumnName="Longitude" />
+                <ScalarProperty Name="Latitude" ColumnName="Latitude" />
+                <ScalarProperty Name="SiteAliasName" ColumnName="SiteAliasName" />
+                <ScalarProperty Name="LastIndex" ColumnName="LastIndex" />
+                <ScalarProperty Name="IndexTimeStamp" ColumnName="IndexTimeStamp" />
+                <ScalarProperty Name="SiteId" ColumnName="SiteId" />
+                <ScalarProperty Name="LoggerId" ColumnName="LoggerId" />
+                <ScalarProperty Name="ConsumerId" ColumnName="ConsumerId" />
+                <ScalarProperty Name="Staffs" ColumnName="Staffs" />
+                <ScalarProperty Name="Location" ColumnName="Location" />
+                <ScalarProperty Name="LastValue" ColumnName="LastValue" />
+                <ScalarProperty Name="TimeStamp" ColumnName="TimeStamp" />
+                <ScalarProperty Name="Unit" ColumnName="Unit" />
+                <ScalarProperty Name="ChannelName" ColumnName="ChannelName" />
+                <ScalarProperty Name="ChannelId" ColumnName="ChannelId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="t_Device_Status">
+            <EntityTypeMapping TypeName="DBModel.t_Device_Status">
+              <MappingFragment StoreEntitySet="t_Device_Status">
+                <ScalarProperty Name="Language" ColumnName="Language" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="t_TakeSampleHistory">
+            <EntityTypeMapping TypeName="DBModel.t_TakeSampleHistory">
+              <MappingFragment StoreEntitySet="t_TakeSampleHistory">
+                <ScalarProperty Name="IsNotified" ColumnName="IsNotified" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Type" ColumnName="Type" />
+                <ScalarProperty Name="UserTake" ColumnName="UserTake" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="TimeStamp" ColumnName="TimeStamp" />
+                <ScalarProperty Name="SiteID" ColumnName="SiteID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+</Mapping></edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2008/10/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="True" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="True" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+        <DesignerProperty Name="UseLegacyProvider" Value="True" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams>
+      <Diagram DiagramId="054bb9b458c94a60911fddfa8691e577" Name="Diagram1">
+        <EntityTypeShape EntityType="DBModel.t_Accreditation_Types" Width="1.5" PointX="11.16981968617524" PointY="5.8304014084070923" />
+        <EntityTypeShape EntityType="DBModel.t_Accreditations" Width="1.5" PointX="7.8519701267834607" PointY="17.060827903943522" />
+        <EntityTypeShape EntityType="DBModel.t_Consumers" Width="1.5" PointX="4.3850988784735545" PointY="29.004651977217129" />
+        <EntityTypeShape EntityType="DBModel.t_Channel_Configurations" Width="1.5" PointX="5.9635271793061531" PointY="25.736540970269843" />
+        <EntityTypeShape EntityType="DBModel.t_Data_Complexes" Width="1.5" PointX="5.625" PointY="9" />
+        <EntityTypeShape EntityType="DBModel.t_Data_Raw_Indexes" Width="1.5" PointX="0.23612243134347838" PointY="5.26404914505037" />
+        <EntityTypeShape EntityType="DBModel.t_DisplayGroups" Width="1.5" PointX="1.0188922085887251" PointY="11.026790042885947" />
+        <EntityTypeShape EntityType="DBModel.t_Emails" Width="1.5" PointX="6.0084478268439181" PointY="0.67736737461638052" />
+        <EntityTypeShape EntityType="DBModel.t_Logger_Configurations" Width="1.5" PointX="6.7286355154256512" PointY="11.15363228840457" />
+        <EntityTypeShape EntityType="DBModel.t_Logger_Files" Width="1.5" PointX="7.838869150652954" PointY="21.755909542439465" />
+        <EntityTypeShape EntityType="DBModel.t_Logger_Histories" Width="1.5" PointX="3.8648859988268862" PointY="9.2703969074741" />
+        <EntityTypeShape EntityType="DBModel.t_Loggers" Width="1.5" PointX="5.1348939804057094" PointY="2.4151409875672036" />
+        <EntityTypeShape EntityType="DBModel.t_Meter_Files" Width="1.5" PointX="10.478518382868971" PointY="13.438568985759545" />
+        <EntityTypeShape EntityType="DBModel.t_Meter_Histories" Width="1.5" PointX="1.7618880112477988" PointY="29.377929403156941" />
+        <EntityTypeShape EntityType="DBModel.t_Meters" Width="1.5" PointX="4.21507810811283" PointY="29.900911151385358" />
+        <EntityTypeShape EntityType="DBModel.t_Roles" Width="1.5" PointX="4.21794749620275" PointY="6.8372299852023044" />
+        <EntityTypeShape EntityType="DBModel.t_Site_Availabilities" Width="1.5" PointX="1.9604624332676002" PointY="30.954269274582281" />
+        <EntityTypeShape EntityType="DBModel.t_Site_Files" Width="1.5" PointX="7.83962847843749" PointY="15.681614778787649" />
+        <EntityTypeShape EntityType="DBModel.t_Site_Status" Width="1.5" PointX="8.01457830519163" PointY="1.3102093345067507" />
+        <EntityTypeShape EntityType="DBModel.t_Staffs" Width="1.5" PointX="10.315162806918455" PointY="30.435095622406852" />
+        <EntityTypeShape EntityType="DBModel.t_Transmitter_Files" Width="1.5" PointX="6.5342910934864964" PointY="13.775243273831551" />
+        <EntityTypeShape EntityType="DBModel.t_Transmitter_Histories" Width="1.5" PointX="8.1622528713952072" PointY="5.3175567264284735" />
+        <EntityTypeShape EntityType="DBModel.t_Transmitters" Width="1.5" PointX="7.5888996588014539" PointY="17.6782325588531" />
+        <EntityTypeShape EntityType="DBModel.t_Units" Width="1.5" PointX="2.8894567354067493" PointY="29.108818455184259" />
+        <EntityTypeShape EntityType="DBModel.t_Users" Width="1.5" PointX="7.45776501272701" PointY="9.7849547163513275" />
+        <AssociationConnector Association="DBModel.FK_t_Accreditations_t_Accreditation_Types" />
+        <AssociationConnector Association="DBModel.FK_t_Accreditations_t_Meters" />
+        <AssociationConnector Association="DBModel.FK_t_Accreditations_t_Transmitters" />
+        <AssociationConnector Association="DBModel.FK_t_Users_t_Consumers" />
+        <AssociationConnector Association="DBModel.FK_t_Channel_Configurations_t_Logger_Configurations" />
+        <AssociationConnector Association="DBModel.FK_t_Channel_Configurations_t_Units" />
+        <AssociationConnector Association="DBModel.FK_t_Data_Complexes_t_Logger_Configurations" />
+        <AssociationConnector Association="DBModel.FK_t_Logger_Files_t_Loggers" />
+        <AssociationConnector Association="DBModel.FK_t_Logger_Histories_t_Loggers2" />
+        <AssociationConnector Association="DBModel.FK_t_Meter_Files_t_Meters" />
+        <AssociationConnector Association="DBModel.FK_t_Meter_Histories_t_Meters2" />
+        <AssociationConnector Association="DBModel.FK_t_Users_t_Roles1" />
+        <AssociationConnector Association="DBModel.FK_t_Users_t_Staffs" />
+        <AssociationConnector Association="DBModel.FK_t_Transmitter_Files_t_Transmitters" />
+        <AssociationConnector Association="DBModel.FK_t_Transmitter_Histories_t_Transmitters" />
+        <EntityTypeShape EntityType="DBModel.t_GroupChannel" Width="1.5" PointX="0.75" PointY="0.75" />
+        <EntityTypeShape EntityType="DBModel.t_chu_ky_dma" Width="1.5" PointX="13.75" PointY="0.75" />
+        <EntityTypeShape EntityType="DBModel.t_DisplayDma" Width="1.5" PointX="0.75" PointY="8.75" />
+        <EntityTypeShape EntityType="DBModel.v_HourlyData" Width="1.5" PointX="13.375" PointY="7.75" />
+        <EntityTypeShape EntityType="DBModel.t_Sites" Width="1.5" PointX="13.25" PointY="13.125" />
+        <EntityTypeShape EntityType="DBModel.vw_SiteChannels" Width="1.5" PointX="10.375" PointY="0.75" />
+        <AssociationConnector Association="DBModel.FK_t_Sites_t_Consumers" />
+        <AssociationConnector Association="DBModel.FK_t_Data_Raw_Indexes_t_Sites" />
+        <AssociationConnector Association="DBModel.FK_t_Sites_t_DisplayGroups1" />
+        <AssociationConnector Association="DBModel.FK_t_Sites_t_Logger_Configurations" />
+        <AssociationConnector Association="DBModel.FK_t_Logger_Histories_t_Sites" />
+        <AssociationConnector Association="DBModel.FK_t_Sites_t_Loggers" />
+        <AssociationConnector Association="DBModel.FK_t_Sites_t_Meters" />
+        <AssociationConnector Association="DBModel.FK_t_Sites_t_Site_Availabilities" />
+        <AssociationConnector Association="DBModel.FK_t_Site_Files_t_Sites" />
+        <AssociationConnector Association="DBModel.FK_t_Sites_t_Site_Status" />
+        <AssociationConnector Association="DBModel.FK_t_Sites_t_Transmitters" />
+        <EntityTypeShape EntityType="DBModel.t_Device_Status" Width="1.5" PointX="10.375" PointY="8.75" />
+        <EntityTypeShape EntityType="DBModel.t_TakeSampleHistory" Width="1.5" PointX="0.75" PointY="13.75" />
+      </Diagram>
+    </Diagrams>
+  </Designer>
+</edmx:Edmx>

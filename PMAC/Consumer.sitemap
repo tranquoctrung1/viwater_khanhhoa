@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<siteMap xmlns="http://schemas.microsoft.com/AspNet/SiteMap-File-1.0" >
+	<siteMapNode url="" title=""  description="" roles="  consumer,staff">
+		<siteMapNode url="~/Consumer/Logger/MapJS.aspx" title="Bản đồ" description="" roles="  consumer, staff">
+		</siteMapNode>
+		<siteMapNode url="~/Consumer/Logger/MapJS_DMA.aspx" title="Bản đồ DMA" description="" roles="  consumer, staff">
+		</siteMapNode>
+
+		<siteMapNode url="~/Consumer/Logger/Complex.aspx" title="Bảng giá trị" description="" roles=" staff,consumer"></siteMapNode>
+		<siteMapNode title="Dữ liệu logger" url="~/Consumer/Logger/Daily_Monthy.aspx" description="" roles="  consumer,staff">
+			<!--<siteMapNode url="~/Consumer/Logger/Daily.aspx" title="Dữ liệu ngày" description="" roles="  consumer,staff"/>
+            <siteMapNode url="~/Consumer/Logger/Monthly.aspx" title="Dữ liệu tháng" description="" roles="  consumer, staff"/>-->
+		</siteMapNode>
+		<siteMapNode url="" title="Báo cáo" description="" roles=" staff,consumer">
+			<siteMapNode url="~/Consumer/Report/Press.aspx"  title="Áp lực" description="" roles="  consumer, staff"></siteMapNode>
+
+			<siteMapNode url="~/Consumer/Report/Monthly.aspx"  title="Sản lượng tháng" description="" roles="  consumer, staff"></siteMapNode>
+
+			<!--<siteMapNode url="~/Consumer/Report/HistorianData.aspx"  title="Data Logger" description="" roles="  consumer, staff"></siteMapNode>-->
+			<!--<siteMapNode url="~/Supervisor/Report/Consumption.aspx"  title="Sản lượng nhà máy" description="" roles="  consumer, staff"></siteMapNode>-->
+		</siteMapNode>
+
+		<siteMapNode url="~/Consumer/Account/ChangePassword.aspx" title="Đổi mật khẩu" description="" roles="  consumer,staff"/>
+	</siteMapNode>
+</siteMap>

@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<siteMap xmlns="http://schemas.microsoft.com/AspNet/SiteMap-File-1.0" >
+	<siteMapNode url="" title=""  description="" roles="admin,staff,consumer">
+		<siteMapNode url="~/Supervisor/Logger/MapJS_rev1.aspx" title="Bản đồ" description="" roles="admin"></siteMapNode>
+		<siteMapNode url="~/Supervisor/Logger/MapJS_rev1_DMA.aspx" title="Bản đồ DMA" description="" roles="admin,consumer,staff"></siteMapNode>
+
+		<siteMapNode url="~/Supervisor/Logger/Daily_Monthly.aspx#" title="Dữ liệu" description="" roles="admin">
+			<siteMapNode url="~/Supervisor/Logger/ComplexTable.aspx" title="Bảng giá trị" description="" roles="admin"></siteMapNode>
+			<siteMapNode url="~/Supervisor/Logger/Daily_Monthly.aspx" title="Dữ liệu logger" description="" roles="admin"></siteMapNode>
+			<!--<siteMapNode url="~/Supervisor/Logger/Daily.aspx" title="Logger - Dữ liệu ngày" description="" roles="admin"></siteMapNode>
+        <siteMapNode url="~/Supervisor/Logger/Monthly.aspx" title="Logger - Dữ liệu tháng" description="" roles="admin"></siteMapNode>-->
+			<siteMapNode url="~/Supervisor/ManualData/Add_Change.aspx" title="Dữ liệu nhập tay" description="" roles="admin" />
+			<!--<siteMapNode url="~/Supervisor/ManualData/Add.aspx" title="Nhập tay chỉ số" description="" roles="admin" />
+        <siteMapNode url="~/Supervisor/ManualData/Change.aspx" title="Sửa dữ liệu nhập tay" description="" roles="admin" />-->
+		</siteMapNode>
+		<siteMapNode url="" title="Báo cáo" description="" roles="admin, consumer, staff">
+			<siteMapNode url="~/Supervisor/Report/Press.aspx"  title="Áp lực" description="" roles="admin, consumer, staff"></siteMapNode>
+
+			<siteMapNode url="~/Supervisor/Report/Montly.aspx"  title="Sản lượng tháng" description="" roles="admin, consumer, staff"></siteMapNode>
+
+			<siteMapNode url="~/Supervisor/Report/HistorianData.aspx"  title="Data Logger" description="" roles="admin, consumer, staff"></siteMapNode>
+			<!--<siteMapNode url="~/Supervisor/Report/Consumption.aspx"  title="Sản lượng nhà máy" description="" roles="admin, consumer, staff"></siteMapNode>-->
+		</siteMapNode>
+		<siteMapNode url="" title="Quản lý DMA" description="" roles="admin">
+			<siteMapNode url="~/Supervisor/Report/Report_new_month.aspx"  title="Sản lượng DMA" description="" roles="admin"></siteMapNode>
+			<siteMapNode url="~/Supervisor/Report/Daily_Monthly_Dma.aspx"  title="Thất thoát DMA" description="" roles="admin"></siteMapNode>
+
+			<siteMapNode url="~/Supervisor/Logger/Dmainput.aspx"  title="Cân bằng nước DMA" description="" roles="admin"></siteMapNode>
+			<siteMapNode url="~/Supervisor/Report/ReportSumCompanyView.aspx"  title="Sản lượng toàn mạng lưới" description="" roles="admin"></siteMapNode>
+			<siteMapNode url="~/Supervisor/Report/ReportSumCompany.aspx"  title="Thất thoát mạng lưới" description="" roles="admin"></siteMapNode>
+
+			<!-- <siteMapNode url="~/Supervisor/Report/ReportDma.aspx"  title="Dữ liệu chu kỳ" description="" roles="admin"></siteMapNode>
+        <siteMapNode url="~/Supervisor/Report/Consumption.aspx"  title="Sản lượng nhà máy" description="" roles="admin"></siteMapNode>-->
+		</siteMapNode>
+		<siteMapNode url="~/Supervisor/Device/All.aspx#"  title="T/bị và V/trí lắp đặt" description="" roles="admin">
+			<siteMapNode url="~/Supervisor/Device/All.aspx" title="Thiết bị" description="" roles="admin">
+				<!--<siteMapNode url="~/Supervisor/Summary/Device.aspx" title="Thống kê" description="" roles="admin"/>-->
+			</siteMapNode>
+			<siteMapNode url="~/Supervisor/Site/Config.aspx" title="Điểm lắp đặt" description="" roles="admin">
+				<!--<siteMapNode url="~/Supervisor/Summary/Site.aspx" title="Thống kê" description="" roles="admin"/>
+          <siteMapNode url="~/Supervisor/Site/ChangeDevice.aspx" title="Thay thiết bị"  description="" roles="admin"/>-->
+			</siteMapNode>
+		</siteMapNode>
+		<siteMapNode url="~/Supervisor/Account/ChangePassword.aspx" title="Đổi mật khẩu" description="" roles="admin"></siteMapNode>
+		<siteMapNode url="~/Supervisor/Admin/ViewUsers.aspx#" title="Admin panel" description="" roles="admin">
+			<siteMapNode url="~/Supervisor/Admin/ViewUsers.aspx" title="Xem người dùng" description="" roles="admin"></siteMapNode>
+			<siteMapNode url="~/Supervisor/Admin/CreateUser.aspx" title="Tạo mới người dùng" description="" roles="admin" ></siteMapNode>
+		</siteMapNode>
+	</siteMapNode>
+</siteMap>
