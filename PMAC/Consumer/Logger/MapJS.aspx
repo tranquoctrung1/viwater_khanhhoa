@@ -21,6 +21,9 @@
      <script src="../../js/leaflet/esri-leaflet.js"></script>
 
     <script src="../../js/jquery-1.7.2.min.js"></script>
+    <%-- SignalR real-time map: jQuery plugin + auto-generated hub proxy --%>
+    <script src="../../Scripts/jquery.signalR-2.4.3.min.js"></script>
+    <script src="../../signalr/hubs"></script>
     <script src="../../js/amcharts/amcharts.js"></script>
     <script src="../../js/amcharts/serial.js"></script>
     <script src="../../js/amcharts/exporting/amexport.js"></script>
@@ -147,6 +150,7 @@
                             <asp:SiteMapDataSource ID="SiteMapDataSource1" runat="server" ShowStartingNode="False" SiteMapProvider="Consumer" />
                             <asp:LoginName ID="LoginName1" runat="server" Width="0" ForeColor="White" />
                             <asp:LoginStatus ID="LoginStatus1" runat="server" />
+                            <asp:Literal ID="litUsername" runat="server" Visible="false"></asp:Literal>
                         </telerik:RadSlidingPane>
                     </telerik:RadSlidingZone>
                 </telerik:RadPane>
@@ -346,6 +350,9 @@
                     var map;
                     var markers = [];
                     var omarkers = [];
+                    // Real-time map: markers indexed by SiteId for differential updates
+                    var markerMap = {};
+                    var currentUsername = "<%= litUsername.Text %>";
                     //var infowindow = new google.maps.InfoWindow({
                     //    content: ''
                     //});
@@ -712,6 +719,7 @@
                                         marker.bindPopup(popUp);
 
                                         markers.push(marker);
+                                        markerMap[s.SiteId] = marker;
                                     });
                                 }//end if avaibility
                             })
@@ -1298,8 +1306,125 @@
                         tableView.dataBind();--%>
                         });
                     }
+                    // ---- SignalR real-time update ----
+                    // Differential marker update driven by the MapHub payload
+                    // (MapPayload: { Sites:[...], Channels:{ siteId:[...] } }).
+                    function updateMarkersFromHub(payload) {
+                        if (!payload || !payload.Sites) return;
+                        $.each(payload.Sites, function (i, s) {
+                            var channels = (payload.Channels && payload.Channels[s.SiteId]) ? payload.Channels[s.SiteId] : [];
+
+                            var colorbg = 'green';
+                            if (s.DisplayGroup == 'Q7') colorbg = 'red';
+                            else if (s.DisplayGroup == 'NB') colorbg = '#f20abc';
+
+                            var loc = s.Location || s.SiteAliasName || '';
+                            var lHtml = '<table cellspacing="0" cellpadding="0" style="border: solid ' + colorbg + ' 2px;font-size:1em;border-width:2px"><tr><td colspan="2" style="text-align:center;font-weight:bold;color:' + colorbg + ';background-color:white"><span>' + loc + '</span></td></tr>';
+                            var dLabel = '';
+                            var iRows = '';
+                            var idx = 0;
+                            var lastDate = '';
+                            var shown = 1;
+                            var iconUrl = image_nor;
+
+                            $.each(channels, function (j, c) {
+                                if (c.Press1 || c.Press2) {
+                                    switch (c.Status) {
+                                        case 1: iconUrl = image_nor; break;
+                                        case 2: iconUrl = image_err_previous; break;
+                                        case 3: iconUrl = image_err_sig_delay; break;
+                                        case 4: iconUrl = image_err_low_press; break;
+                                        default: iconUrl = image_nor; break;
+                                    }
+                                }
+                                var strDate = c.TimeStamp || 'NO DATA';
+                                lastDate = strDate;
+                                var val = (c.LastValue == null) ? 'NO DATA' : c.LastValue;
+                                if (c.LastIndex) {
+                                    var li = parseFloat(('' + c.LastIndex).replace(/,/g, ''));
+                                    if (!isNaN(li)) idx -= li;
+                                }
+                                iRows += "<tr><td><a href=\"#\" onclick=\"openChart('" + c.ChannelId + "','" + loc + " | " + c.ChannelName + "','" + c.Unit + "');\">" + c.ChannelName + "</a></td>"
+                                    + "<td>" + strDate + "</td>"
+                                    + '<td style="text-align:right;font-weight:bold;color:blue">' + val + "</td>"
+                                    + '<td style="font-weight:bold;color:blue">' + c.Unit + "</td></tr>";
+                                if (c.DisplayOnLabel == true) {
+                                    dLabel += '<tr style="background-color:black"><td colspan="2" style="text-align:center;font-weight:bold;color:yellow;"><span>' + val + ' (' + c.Unit + ')</span></td></tr>';
+                                    shown += 1;
+                                }
+                            });
+
+                            if (shown != 1) {
+                                lHtml += dLabel;
+                                lHtml += '<tr style="background-color:White"><td colspan="2" style="text-align:center;font-weight:bold;color:green;"><span>' + lastDate + '</span></td></tr>';
+                                lHtml += '</table>';
+                            } else {
+                                lHtml = '';
+                            }
+
+                            var iHtml = '<span style="font-weight:bold">Vị trí: ' + loc + '</span>'
+                                + '<br/><span>Logger Id: ' + s.LoggerId + '</span>'
+                                + '</br><span>Index: '
+                                + '<span style="font-weight:bold;color:blue;">' + Math.round(Math.abs(idx)) + '</span></span>'
+                                + '<br/><table cellpadding="5" cellspacing="5">' + iRows + '</table>';
+
+                            var marker = markerMap[s.SiteId];
+                            if (marker) {
+                                marker.setIcon(new L.Icon({ iconUrl: iconUrl, iconSize: [15, 15] }));
+                                if (marker.getPopup()) {
+                                    marker.getPopup().setContent(iHtml);
+                                    marker.getPopup().update();
+                                }
+                                if (lHtml && marker.getTooltip()) {
+                                    marker.getTooltip().setContent(lHtml);
+                                    marker.getTooltip().update();
+                                }
+                            }
+                        });
+                    }
+
+                    var _pollInterval = null;
+                    function startFallbackPoll() {
+                        if (!_pollInterval) {
+                            _pollInterval = setInterval(updateMap, 1000 * 60);
+                        }
+                    }
+                    function stopFallbackPoll() {
+                        if (_pollInterval) {
+                            clearInterval(_pollInterval);
+                            _pollInterval = null;
+                        }
+                    }
+
+                    function startMapRealtime() {
+                        if (typeof $ !== 'undefined' && $.connection && $.connection.mapHub) {
+                            var mapHub = $.connection.mapHub;
+                            mapHub.client.receiveMapData = function (data) {
+                                updateMarkersFromHub(data);
+                            };
+                            mapHub.client.onDataChanged = function () {
+                                mapHub.server.requestMapData(currentUsername);
+                            };
+                            $.connection.hub.disconnected(function () {
+                                startFallbackPoll();
+                            });
+                            $.connection.hub.reconnected(function () {
+                                stopFallbackPoll();
+                                mapHub.server.requestMapData(currentUsername);
+                            });
+                            $.connection.hub.start().done(function () {
+                                stopFallbackPoll();
+                                mapHub.server.requestMapData(currentUsername);
+                            }).fail(function () {
+                                startFallbackPoll();
+                            });
+                        } else {
+                            startFallbackPoll();
+                        }
+                    }
+
                     window.onload = window_init;
-                    setInterval(updateMap, 1000 * 60);
+                    startMapRealtime();
                 </script>
             </telerik:RadScriptBlock>
         </div>

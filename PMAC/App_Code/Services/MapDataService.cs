@@ -41,6 +41,7 @@ public class MapDataService
 
         foreach (var site in sites.Where(s => !string.IsNullOrEmpty(s.LoggerId)))
         {
+            int delayMin = site.SetDelayTime ?? 60;
             var channels = channelBL.GetChannelConfigurationsByLoggerID(site.LoggerId)
                 .OrderBy(c => c.ChannelName)
                 .Select(c => new MChannelData
@@ -51,8 +52,10 @@ public class MapDataService
                     LastValue = c.LastValue.HasValue ? c.LastValue.Value.ToString("0.00") : "NO DATA",
                     LastIndex = c.LastIndex.HasValue ? c.LastIndex.Value.ToString("0,0") : "",
                     TimeStamp = c.TimeStamp.HasValue ? c.TimeStamp.Value.ToString("dd/MM/yyyy HH:mm") : "NO DATA",
-                    // Fix for the original Map.cs bug where DisplayOnLabel was never projected.
-                    DisplayOnLabel = c.DisplayOnLabel ?? false
+                    DisplayOnLabel = c.DisplayOnLabel ?? false,
+                    Press1 = c.Pressure1 ?? false,
+                    Press2 = c.Pressure2 ?? false,
+                    Status = ComputeStatus(c, delayMin)
                 })
                 .ToList();
 
@@ -60,6 +63,17 @@ public class MapDataService
         }
 
         return payload;
+    }
+
+    private static int ComputeStatus(t_Channel_Configurations c, int delayMin)
+    {
+        if (c.Pressure1 != true && c.Pressure2 != true) return 0;
+        int status = 1;
+        if (c.TimeStamp.HasValue && (System.DateTime.Now - c.TimeStamp.Value).TotalMinutes >= delayMin)
+            status = 2;
+        if (!c.LastValue.HasValue || c.LastValue.Value <= 0)
+            status = 4;
+        return status;
     }
 
     private static List<t_Sites> GetSitesForUser(SiteBL siteBL, string username)
@@ -109,4 +123,7 @@ public class MChannelData
     public string LastIndex { get; set; }
     public string TimeStamp { get; set; }
     public bool DisplayOnLabel { get; set; }
+    public bool Press1 { get; set; }
+    public bool Press2 { get; set; }
+    public int Status { get; set; }
 }

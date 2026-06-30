@@ -1315,8 +1315,18 @@
                             var idx = 0;
                             var lastDate = '';
                             var shown = 1;
+                            var iconUrl = image_nor;
 
                             $.each(channels, function (j, c) {
+                                if (c.Press1 || c.Press2) {
+                                    switch (c.Status) {
+                                        case 1: iconUrl = image_nor; break;
+                                        case 2: iconUrl = image_err_previous; break;
+                                        case 3: iconUrl = image_err_sig_delay; break;
+                                        case 4: iconUrl = image_err_low_press; break;
+                                        default: iconUrl = image_nor; break;
+                                    }
+                                }
                                 var strDate = c.TimeStamp || 'NO DATA';
                                 lastDate = strDate;
                                 var val = (c.LastValue == null) ? 'NO DATA' : c.LastValue;
@@ -1350,6 +1360,7 @@
 
                             var marker = markerMap[s.SiteId];
                             if (marker) {
+                                marker.setIcon(new L.Icon({ iconUrl: iconUrl, iconSize: [15, 15] }));
                                 if (marker.getPopup()) {
                                     marker.getPopup().setContent(iHtml);
                                     marker.getPopup().update();
@@ -1362,6 +1373,19 @@
                         });
                     }
 
+                    var _pollInterval = null;
+                    function startFallbackPoll() {
+                        if (!_pollInterval) {
+                            _pollInterval = setInterval(updateMap, 1000 * 60);
+                        }
+                    }
+                    function stopFallbackPoll() {
+                        if (_pollInterval) {
+                            clearInterval(_pollInterval);
+                            _pollInterval = null;
+                        }
+                    }
+
                     function startMapRealtime() {
                         if (typeof $ !== 'undefined' && $.connection && $.connection.mapHub) {
                             var mapHub = $.connection.mapHub;
@@ -1371,13 +1395,21 @@
                             mapHub.client.onDataChanged = function () {
                                 mapHub.server.requestMapData(currentUsername);
                             };
+                            $.connection.hub.disconnected(function () {
+                                startFallbackPoll();
+                            });
+                            $.connection.hub.reconnected(function () {
+                                stopFallbackPoll();
+                                mapHub.server.requestMapData(currentUsername);
+                            });
                             $.connection.hub.start().done(function () {
+                                stopFallbackPoll();
                                 mapHub.server.requestMapData(currentUsername);
                             }).fail(function () {
-                                setInterval(updateMap, 1000 * 60);
+                                startFallbackPoll();
                             });
                         } else {
-                            setInterval(updateMap, 1000 * 60);
+                            startFallbackPoll();
                         }
                     }
 
